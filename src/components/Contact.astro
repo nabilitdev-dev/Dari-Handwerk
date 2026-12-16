@@ -1,0 +1,23 @@
+---
+import WhatsApp from './WhatsApp.astro'
+import Phone from '@lucide/astro/icons/phone'
+import Mail from '@lucide/astro/icons/mail'
+import {contacts,whatsapp} from '../lib/contact'
+import {offerings} from '../lib/content'
+import Inquiry from './Inquiry'
+const {service,full=false}=Astro.props
+const current=service!==undefined?offerings[service]:undefined
+---
+<section class="contact section">
+ <div class="wrap duo grid">
+ <div class="direct">
+  <div class="kicker">Kontakt</div>
+  {full?<h1>Was steht <em>bei Ihnen an?</em></h1>:<h2>Was steht <em>bei Ihnen an?</em></h2>}
+  <p>Schildern Sie uns kurz Ihr Vorhaben. Wenn Sie lieber persönlich sprechen, rufen Sie uns direkt an.</p>
+  <a class="contact-phone" href={contacts.dial}><Phone size={23}/>{contacts.phone}</a>
+  <a href={whatsapp(current?.name)} target="_blank" rel="noopener noreferrer"><WhatsApp/> WhatsApp schreiben</a>
+  <a href={'mailto:'+contacts.email}><Mail size={21}/>{contacts.email}</a>
+ </div>
+ <div id="anfrage"><Inquiry client:visible={{rootMargin:'500px'}} initial={current?.id} hints={offerings.map(o=>o.hint)} live={import.meta.env.PUBLIC_LIVE==='true'}/></div>
+ </div>
+</section>

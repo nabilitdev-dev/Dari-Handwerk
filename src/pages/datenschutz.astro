@@ -1,0 +1,19 @@
+---
+import Layout from '../components/Layout.astro'
+import {contacts} from '../lib/contact'
+---
+<Layout title="Datenschutz | Dari Handwerk" description="Informationen zur Verarbeitung von Kontaktdaten in der privaten Vorschau von Dari Handwerk." legal>
+ <article class="wrap section legal">
+ <h1>Datenschutz</h1>
+ <p class="pending">Hinweise zur privaten Vorschau. Bitte verwenden Sie nur Testdaten. Vor dem öffentlichen Start sind die Angaben zum Verantwortlichen, den Dienstleistern, Rechtsgrundlagen, Speicherfristen und Betroffenenrechten zu vervollständigen und zu prüfen.</p>
+ <h2>Vorschau und Kontakt</h2>
+ <p>Die Vorschau wird über ChatGPT Sites mit Cloudflare bereitgestellt. Beim Seitenaufruf verarbeiten die beteiligten Dienste technische Verbindungsdaten. Schriften und Bilder werden von der Website selbst geladen.</p>
+ <p>Im Testmodus gelangen die von Ihnen eingegebenen Angaben und ausgewählten Fotos zur Prüfung an den Server. Dieser versendet keine E-Mail an den Betrieb und legt die Anfrage nicht in einer Datenbank ab. Für den Schutz vor massenhaften Anfragen wird kurzzeitig ein abgeleiteter Kennwert mit einem Zähler gespeichert.</p>
+ <h2>Telefon und WhatsApp</h2>
+ <p>Die Links für Anrufe und WhatsApp führen zu den echten Kontaktdaten des Betriebs. Wenn Sie WhatsApp öffnen, wechseln Sie zu einem externen Dienst. Dort gelten die <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="noreferrer">Datenschutzhinweise von WhatsApp</a>. Die Nachricht können Sie dort vor dem Senden ändern.</p>
+ <h2>Geplanter Betrieb</h2>
+ <p>Für den öffentlichen Betrieb ist der Versand Ihrer Anfrage einschließlich freiwilliger Fotos per Resend an Dari Handwerk vorgesehen. Gezählt werden sollen Telefon- und WhatsApp-Klicks sowie vom Versanddienst angenommene Anfragen, getrennt nach Leistung. Im Testmodus sind diese Zähler deaktiviert.</p>
+ <h2>Fragen zu Ihren Angaben</h2>
+ <p>Sie erreichen Dari Handwerk unter <a href={'mailto:'+contacts.email}>{contacts.email}</a>.</p>
+ </article>
+</Layout>

@@ -1,0 +1,26 @@
+---
+import {Image} from 'astro:assets'
+import {photo} from '../lib/photos'
+import Actions from './Actions.astro'
+const {full=false}=Astro.props
+---
+<section class="about section wrap grid">
+ <div class="about-img">
+ <Image src={photo('treppe')} alt="Holzstufen und weißes Geländer am Aufgang zum Dachgeschoss" priority={full} format="webp"/>
+ <Image src={photo('beet')} alt="Frisch angelegtes Beet mit Naturstein vor dem Hauseingang" format="webp"/>
+ </div>
+ <div class="about-text">
+ <div class="kicker">Über Dari Handwerk</div>
+ {full?<h1>Wir packen an, <em>wo Sie uns brauchen.</em></h1>:<h2>Am Haus und <em>im Garten.</em></h2>}
+ <p>Mal ist es der Boden in der neuen Wohnung, mal der Zaun, der schon länger auf Ihrer Liste steht. Wir sind Dari Handwerk und arbeiten für Privatleute, Vermieter und Betriebe rund um Eching.</p>
+ <p>Beschreiben Sie uns in Ihren Worten, was ansteht. Wir fragen nach, schauen uns bei Bedarf die Gegebenheiten vor Ort an und besprechen mit Ihnen, welche Arbeiten wir übernehmen.</p>
+ {full?<Actions/>:<a class="text-link" href="/ueber-uns/">Mehr über uns</a>}
+ </div>
+</section>
+<section class="area">
+ <div class="wrap duo grid items-center">
+  <div><div class="kicker">Unser Einsatzgebiet</div><h2>Rund um <em>Eching.</em></h2></div>
+  <div><p>Von Eching aus sind wir auch in Neufahrn bei Freising, Unterschleißheim, Garching, Oberschleißheim und den umliegenden Ortschaften für Sie da.</p>
+  <a class="text-link" href="#anfrage">Für meinen Ort anfragen</a></div>
+ </div>
+</section>

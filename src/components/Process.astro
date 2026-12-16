@@ -1,0 +1,14 @@
+---
+import Messages from '@lucide/astro/icons/messages-square'
+import PencilRuler from '@lucide/astro/icons/pencil-ruler'
+import Hammer from '@lucide/astro/icons/hammer'
+const steps=[
+[Messages,'Sie zeigen uns, was ansteht.','Ein kurzer Anruf, eine Nachricht oder ein Foto genügt für den ersten Kontakt. Nennen Sie uns auch den Einsatzort.'],
+[PencilRuler,'Wir besprechen die Details.','Gemeinsam klären wir Umfang, Material und Kosten. Wenn nötig, schauen wir uns die Arbeit vor Ort an.'],
+[Hammer,'Wir setzen es um.','Sobald alles vereinbart ist, führen wir die Arbeiten aus und gehen das Ergebnis gemeinsam mit Ihnen durch.']
+] as const
+---
+<section class="process section wrap">
+ <div class="kicker">So läuft es ab</div><h2>Vom ersten Gespräch <em>bis zur Abnahme.</em></h2>
+ <div class="steps grid">{steps.map(([Icon,title,body])=><div><Icon size={34} stroke-width={1.35}/><h3>{title}</h3><p>{body}</p></div>)}</div>
+</section>

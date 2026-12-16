@@ -1,0 +1,10 @@
+---
+import Plus from '@lucide/astro/icons/plus'
+import {faq,type Questions} from '../lib/content'
+interface Props{ questions?:Questions }
+const {questions=faq}=Astro.props
+---
+<section id="fragen" class="wrap section duo grid">
+ <div><div class="kicker">Gut zu wissen</div><h2>Häufige <em>Fragen.</em></h2></div>
+ <div class="questions">{questions.map(([question,answer])=><details name="fragen"><summary>{question}<Plus size={21}/></summary><p>{answer}</p></details>)}</div>
+</section>

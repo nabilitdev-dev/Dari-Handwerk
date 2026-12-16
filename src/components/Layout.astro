@@ -1,0 +1,102 @@
+---
+import '../styles/main.css'
+import '../styles/sections.css'
+import Brand from './Brand.astro'
+import Phone from '@lucide/astro/icons/phone'
+import Menu from '@lucide/astro/icons/menu'
+import X from '@lucide/astro/icons/x'
+import Mail from '@lucide/astro/icons/mail'
+import WhatsApp from './WhatsApp.astro'
+import {contacts,whatsapp,areas,services,serviceLink} from '../lib/contact'
+import { ClientRouter } from 'astro:transitions'
+interface Props{title:string;description:string; service?:number; legal?:boolean}
+const {title,description,service,legal=false}=Astro.props
+const section=typeof service==='number'?services[service]:undefined
+const path=Astro.url.pathname
+const base=Astro.site!
+const url=new URL(path,base)
+const nav=[['Leistungen','/#leistungen'],['Projekte','/projekte/'],['Über uns','/ueber-uns/'],['Kontakt','/kontakt/']]
+const cta=legal?'/kontakt/#anfrage':'#anfrage'
+const business={'@type':'HomeAndConstructionBusiness','@id':new URL('/#betrieb',base).href,name:'Dari Handwerk',url:base.href,telephone:'+491638069288',email:contacts.email,areaServed:areas.map(name=>({'@type':'City',name}))}
+const graph:object[]=[business]
+if(section)graph.push({'@type':'Service',name:section.name,description,url:url.href,provider:{'@id':business['@id']},areaServed:business.areaServed})
+---
+<!doctype html>
+<html lang="de">
+<head>
+ <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+ <meta name="theme-color" content="#F7F5EF"/>
+ <title>{title}</title><meta name="description" content={description}/>
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+ <link rel="canonical" href={url.href}/>
+ <meta property="og:type" content="website"/><meta property="og:locale" content="de_DE"/>
+ <meta property="og:title" content={title}/><meta property="og:url" content={url.href}/>
+ <meta property="og:description" content={description}/><meta property="og:image" content={new URL('/vorschau.jpg',base).href}/>
+ {(!import.meta.env.PUBLIC_LIVE || import.meta.env.PUBLIC_LIVE!=='true'||legal)&&<meta name="robots" content="noindex,nofollow"/>}
+ <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin/>
+ <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin/>
+ {path==='/'&&<link rel="preload" href="/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin/>}
+ <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph})}/>
+ <ClientRouter fallback="none"/>
+</head>
+<body data-service={section?.id||'allgemein'}>
+ <a class="skip" href="#inhalt">Zum Inhalt</a>
+ <header class="mast">
+ <div class="wrap header-inner flex items-center justify-between">
+  <Brand/>
+  <nav class="navlinks" id="nav" aria-label="Hauptnavigation">
+   {nav.map(([label,href])=><a href={href} aria-current={path===href?'page':undefined} class:list={[section&&label==='Leistungen'&&'active']}>{label}</a>)}
+   <a class="nav-contact" href={contacts.dial}><Phone size={18}/>{contacts.phone}</a>
+  </nav>
+  <div class="top-contact flex items-center">
+    <a class="phone flex items-center gap-2.5" href={contacts.dial}><Phone size={18} stroke-width={1.75}/>{contacts.phone}</a>
+    <a class="btn primary head-cta" href={cta}>Projekt anfragen</a>
+    <button class="menu" type="button" aria-controls="nav" aria-label="Menü öffnen" aria-expanded="false"><Menu/><X/></button>
+  </div>
+ </div>
+ </header>
+ <main id="inhalt"><slot/></main>
+ <footer>
+ <div class="wrap">
+ <div class="foot-grid grid">
+ <div><Brand/><p>Handwerk für Haus und Garten<br/>in Eching und Umgebung.</p></div>
+ <div><strong>Leistungen</strong>{services.map((s,i)=><a href={serviceLink(i)}>{s.name}</a>)}</div>
+ <div><strong>Dari Handwerk</strong>{nav.slice(1).map(([l,h])=><a href={h}>{l}</a>)}<a href="/#fragen">Häufige Fragen</a></div>
+ <div><strong>Direkt erreichen</strong>
+ <a href={contacts.dial}><Phone size={16}/> {contacts.phone}</a>
+ <a href={whatsapp(section?.name)} target="_blank" rel="noopener noreferrer"><WhatsApp/> WhatsApp</a>
+ <a href={'mailto:'+contacts.email}><Mail size={17}/> {contacts.email}</a>
+ </div>
+ </div>
+ <div class="foot-end flex items-center flex-wrap"><span>© {new Date().getFullYear()} Dari Handwerk</span><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div>
+ </div>
+ </footer>
+ <aside class="mobile-bar" aria-label="Schnellkontakt"><a href={contacts.dial}><Phone size={18}/>Anrufen</a><a href={whatsapp(section?.name)} target="_blank" rel="noopener noreferrer"><WhatsApp/>WhatsApp</a><a href={cta}>Anfragen</a></aside>
+ <script>
+ import { trackLinks } from '../lib/contact'
+ import { initMotion } from '../lib/motion'
+ trackLinks(document)
+ document.addEventListener('astro:page-load',()=>{
+   initMotion()
+   const menu=document.querySelector<HTMLButtonElement>('.menu')!
+   const head=document.querySelector('header')!
+   const setMenu=(open:boolean)=>{
+     head.classList.toggle('open',open)
+     menu.setAttribute('aria-expanded',String(open))
+     menu.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')
+   }
+   menu.onclick=()=>setMenu(!head.classList.contains('open'))
+   head.querySelectorAll('a').forEach(x=>x.addEventListener('click',()=>setMenu(false)))
+   document.onkeydown=e=>{if(e.key==='Escape'&&head.classList.contains('open')){setMenu(false);menu.focus()}}
+   document.onclick=e=>{if(e.target instanceof Node&&!head.contains(e.target))setMenu(false)}
+   head.addEventListener('focusout',e=>{if(e.relatedTarget instanceof Node&&!head.contains(e.relatedTarget))setMenu(false)})
+   const bar=document.querySelector('.mobile-bar')!
+   const form=document.querySelector('.contact')
+   if(form){
+    const ob=new IntersectionObserver(([entry])=>bar.classList.toggle('off',entry.isIntersecting))
+    ob.observe(form)
+    document.addEventListener('astro:before-swap',()=>ob.disconnect(),{once:true})
+   }
+ })
+ </script>
+</body></html>

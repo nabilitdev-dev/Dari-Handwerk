@@ -1,0 +1,46 @@
+---
+import {Image} from 'astro:assets'
+import ChevronLeft from '@lucide/astro/icons/chevron-left'
+import ChevronRight from '@lucide/astro/icons/chevron-right'
+import { slides } from '../lib/content'
+import {photo} from '../lib/photos'
+import Actions from './Actions.astro'
+---
+<section class="hero grid" aria-labelledby="headline">
+ <div class="hero-copy">
+  <div class="kicker">Eching und Umgebung</div>
+  <h1 id="headline">Vom neuen<br/>Boden bis zum<br/><em>Gartenzaun.</em></h1>
+  <p>Renovierung, Gartenbau, Reinigung und Reparaturen für Ihr Zuhause. Direkt aus Ihrer Region.</p>
+  <Actions/>
+  <div class="drawing" aria-hidden="true"></div>
+ </div>
+ <div class="hero-art" role="region" aria-label="Ausgewählte Projekte" aria-roledescription="Bildergalerie">
+ {slides.map((slide,i)=><figure class="frame" hidden={i!==0}>
+   <Image src={photo(slide.image)} alt={slide.desc} priority={i===0} widths={[440,650,800]} sizes="(max-width: 760px) 100vw, 50vw" format="webp" quality={88}/>
+ </figure>)}
+ <div class="carousel-panel flex items-center">
+ <button type="button" aria-label="Vorheriges Projekt" data-slide="-1"><ChevronLeft size={22} stroke-width={1.5}/></button>
+ <div class="progress-num flex items-center" aria-live="polite" aria-atomic="true"><span class="sr-only" data-title>{slides[0].name}</span><b>01</b><span class="progress-line"><span></span></span><span>04</span></div>
+ <button type="button" aria-label="Nächstes Projekt" data-slide="1"><ChevronRight size={22} stroke-width={1.5}/></button>
+ </div>
+ </div>
+</section>
+<script>
+document.addEventListener('astro:page-load',()=>{
+ const art=document.querySelector<HTMLElement>('.hero-art')
+ if(!art)return
+ const slides=[...art.querySelectorAll('figure')]
+ let index=0,start=0
+ const move=(by:number)=>{
+  index=(index+slides.length+by)%slides.length
+  slides.forEach((s,i)=>s.hidden=i!==index)
+  art.querySelector('b')!.textContent=String(index+1).padStart(2,'0')
+  art.querySelector('[data-title]')!.textContent=slides[index].querySelector('img')!.alt
+  art.style.setProperty('--progress',((index+1)*25)+'%')
+ }
+ art.querySelectorAll<HTMLButtonElement>('button').forEach(btn=>btn.onclick=()=>move(Number(btn.dataset.slide)))
+ art.ontouchstart=e=>{start=e.touches[0].clientX}
+ art.ontouchend=e=>{const delta=start-e.changedTouches[0].clientX;if(Math.abs(delta)>50)move(Math.sign(delta))}
+ art.onkeydown=e=>{if(e.key==='ArrowRight')move(1); if(e.key==='ArrowLeft')move(-1)}
+})
+</script>

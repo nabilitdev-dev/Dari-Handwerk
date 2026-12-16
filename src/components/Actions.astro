@@ -1,0 +1,9 @@
+---
+import WhatsApp from './WhatsApp.astro'
+import {whatsapp} from '../lib/contact'
+const {label='',cta='Projekt anfragen',href='#anfrage'}=Astro.props
+---
+<div class="actions flex flex-wrap items-center">
+ <a href={href} class="btn primary">{cta}</a>
+ <a href={whatsapp(label)} target="_blank" rel="noopener noreferrer" class="btn outline-btn"><WhatsApp/> WhatsApp schreiben</a>
+</div>

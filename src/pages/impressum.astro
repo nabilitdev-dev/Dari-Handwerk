@@ -1,0 +1,14 @@
+---
+import Layout from '../components/Layout.astro'
+import {contacts} from '../lib/contact'
+---
+<Layout title="Impressum | Dari Handwerk" description="Kontakt und Anbieterangaben von Dari Handwerk." legal>
+ <article class="wrap section legal">
+ <h1>Impressum</h1>
+ <p class="pending">Entwurf für die private Vorschau. Die vollständige Firmierung, der Inhaber, die Geschäftsanschrift und gegebenenfalls erforderliche Register-, Kammer- und Steuerangaben sind noch zu bestätigen.</p>
+ <h2>Kontakt</h2><p>Dari Handwerk<br/>Telefon <a href={contacts.dial}>{contacts.phone}</a><br/>E-Mail <a href={'mailto:'+contacts.email}>{contacts.email}</a></p>
+ <h2>Bildnachweise</h2>
+ <p>Die Aufnahmen der Arbeitsbeispiele stammen von Dari Handwerk. Die Symbolbilder zur <a href="https://www.pexels.com/photo/a-person-cleaning-a-glass-window-4440540/" rel="noreferrer">Fensterreinigung von Polina Tankilevitch</a> und zum <a href="https://www.pexels.com/photo/pile-of-cardboard-boxes-scattered-on-floor-during-relocation-7203788/" rel="noreferrer">Umzug von SHVETS production</a> stammen von Pexels.</p>
+ <p>Die Schriften Newsreader und Manrope sind lokal eingebunden. Die Symbole stammen aus der Bibliothek <a href="https://lucide.dev/license" rel="noreferrer">Lucide</a>.</p>
+ </article>
+</Layout>

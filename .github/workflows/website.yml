@@ -1,0 +1,48 @@
+name: Dari Handwerk
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/verify.mjs
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DARI_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    concurrency: dari-production
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      DARI_D1_ID: ${{ vars.DARI_D1_ID }}
+      PUBLIC_LIVE: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/verify.mjs
+      - name: Apply analytics schema and deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node scripts/production.mjs
+          npx wrangler d1 migrations apply DB --config wrangler.production.json --remote
+          npx wrangler deploy --config wrangler.production.json
