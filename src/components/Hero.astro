@@ -2,38 +2,74 @@
 import {Image} from 'astro:assets'
 import {photo} from '../lib/photos'
 import Actions from './Actions.astro'
+import Left from '@lucide/astro/icons/arrow-left'
+import Right from '@lucide/astro/icons/arrow-right'
+const works=[
+ {title:'Dachausbau',views:[
+  ['ausbau','Vorher','Dachraum vor der Bodenverlegung mit abgedeckten Balken und offenen Lampenanschlüssen'],
+  ['dachgeschoss','Nachher','Ausgebautes Dachgeschoss mit sichtbaren Holzbalken und Boden in Holzoptik']]},
+ {title:'Sichtschutz',views:[
+  ['zaun','Rückseite','Rückseite des Holzzauns im Garten'],
+  ['sichtschutz','Vorderseite','Holzsichtschutz um die Gartendusche']]},
+ {title:'Pool im Garten',views:[
+  ['poolabend','Abend','Der beleuchtete Pool am Abend'],
+  ['pool','Tag','Rundes Becken mit Gräsern und Kiesrand']]}
+]
 ---
-<section class="hero grid" aria-labelledby="headline">
+<section class="hero" aria-labelledby="headline">
+ <picture class="panorama" aria-hidden="true">
+  <source media="(max-width:760px)" srcset="/alpenblick-klein.webp"/>
+  <img src="/alpenblick.webp" width="1774" height="887" fetchpriority="high" alt=""/>
+ </picture>
  <div class="hero-copy">
-  <div class="kicker">Für Privatkunden und Betriebe</div>
-  <h1 id="headline">Renovierung &amp; <br/>Gartenbau in <br/><em>Eching und Umgebung</em></h1>
+  <h1 id="headline">Renovierung &amp; Gartenbau in Eching und Umgebung</h1>
   <p>Wir verlegen Böden, bauen Zäune und pflegen Gärten. Auch für Reinigung, Reparaturen und Umzüge sind wir da.</p>
   <Actions/>
-  <div class="drawing" aria-hidden="true"></div>
  </div>
- <figure class="hero-art" aria-label="Dachgeschoss vor und nach dem Ausbau">
-  <div class="frame" id="ausbau-vorher" hidden>
-   <Image src={photo('ausbau')} alt="Dachraum vor der Bodenverlegung mit abgedeckten Balken und offenen Lampenanschlüssen" widths={[440,650,828]} sizes="(max-width:760px) 100vw, 50vw" format="webp" quality={82}/>
-  </div>
-  <div class="frame" id="ausbau-nachher">
-   <Image src={photo('dachgeschoss')} alt="Ausgebautes Dachgeschoss mit sichtbaren Holzbalken und Boden in Holzoptik" widths={[440,650,785]} sizes="(max-width:760px) 100vw, 50vw" priority format="webp" quality={86}/>
-  </div>
-  <figcaption class="comparison">
-   <span>Dachausbau</span>
-   <div role="group" aria-label="Bauzustand anzeigen">
-    <button type="button" aria-controls="ausbau-vorher" aria-pressed="false">Vorher</button>
-    <button type="button" aria-controls="ausbau-nachher" aria-pressed="true">Nachher</button>
+ <div class="showcase" aria-label="Projektbilder" role="region" aria-roledescription="Karussell">
+  <div class="portfolio-window">
+   <div class="workbar">
+    <div class="paging">
+     <button type="button" aria-label="Vorheriges Projekt"><Left size={17}/></button>
+     <button type="button" aria-label="Nächstes Projekt"><Right size={17}/></button>
+    </div>
+    <p aria-live="polite" aria-atomic="true">{works[0].title}</p>
+    <div role="group" aria-label="Ansicht wechseln" class="switcher">
+     {works[0].views.map(([key,label],i)=><button type="button" aria-controls={'bild-'+key} aria-pressed={i===1?'true':'false'}>{label}</button>)}
+    </div>
    </div>
-  </figcaption>
- </figure>
+   <div class="frames">
+    {works.map(({title,views},i)=><div class="frame" data-title={title} hidden={i!==0}>
+     {views.map(([key,label,alt],j)=><Image id={'bild-'+key} data-view={label} hidden={j===0} src={photo(key)} alt={alt} widths={[440,650,828]} sizes="(max-width:810px) 96vw, 55vw" priority={i===0&&j===1} format="webp" quality={86}/>)}
+    </div>)}
+   </div>
+  </div>
+ </div>
+ <div class="ridge" aria-hidden="true"></div>
+ <svg class="route" viewBox="0 0 1774 887" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  <path class="wide-trail" fill="#dbf400" d="M498 674 C574 651 549 691 645 695 C810 701 866 718 789 736 C688 760 806 771 923 748 C1142 705 1161 830 1359 775 C1491 738 1444 680 1594 657 C1751 633 1682 577 1830 570 L1830 589 C1694 595 1764 644 1597 672 C1450 696 1508 746 1362 785 C1160 840 1141 711 924 753 C803 777 678 758 788 734 C864 717 802 702 645 697 C549 693 574 652 498 675Z"/>
+  <path class="narrow-trail" fill="#dbf400" d="M-20 766 C228 719 229 865 550 828 C818 797 884 734 1118 777 C1446 837 1416 659 1572 626 C1730 591 1687 575 1820 551 L1820 576 C1690 597 1737 609 1575 644 C1429 674 1446 845 1118 786 C884 742 818 804 550 833 C229 868 228 721 -20 770Z"/>
+ </svg>
+ <a href="#projekte" class="hero-more">Unsere Projekte ansehen</a>
 </section>
 <script>
- const choices=document.querySelectorAll<HTMLButtonElement>('.comparison button')
- choices.forEach(button=>button.addEventListener('click',()=>{
-  choices.forEach(choice=>{
-   const active=choice===button
-   choice.setAttribute('aria-pressed',String(active))
-   document.getElementById(choice.getAttribute('aria-controls')!)!.hidden=!active
-  })
- }))
+ const frames=[...document.querySelectorAll<HTMLElement>('.showcase .frame')]
+ const choices=document.querySelectorAll<HTMLButtonElement>('.switcher button')
+ const title=document.querySelector<HTMLElement>('.workbar p')!
+ let current=0
+ function display(index:number,view:number){
+   current=(index+frames.length)%frames.length
+   frames.forEach((frame,i)=>frame.hidden=i!==current)
+   const frame=frames[current]
+   title.textContent=frame.dataset.title!
+   const images=frame.querySelectorAll('img')
+   choices.forEach((button,j)=>{
+    images[j].hidden=j!==view
+    button.textContent=images[j].dataset.view!
+    button.setAttribute('aria-controls',images[j].id)
+    button.setAttribute('aria-pressed',String(j===view))
+   })
+ }
+ choices.forEach((b,j)=>b.onclick=()=>display(current,j))
+ document.querySelectorAll<HTMLButtonElement>('.paging button').forEach((b,i)=>b.onclick=()=>display(current+(i?1:-1),1))
 </script>

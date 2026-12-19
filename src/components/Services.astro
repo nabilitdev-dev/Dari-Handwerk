@@ -6,17 +6,33 @@ import {photo} from '../lib/photos'
 ---
 <section id="leistungen" class="section wrap service-picker" aria-labelledby="leistungen-titel">
  <div class="kicker">Leistungen</div>
- <h2 id="leistungen-titel">Was möchten Sie <em>machen lassen?</em></h2>
- <div class="selector grid">
-  <div class="service-images">
-   <Image src={photo('hochbeet')} alt="Hochbeete aus Holz entlang eines Gartenzauns mit zwei kleinen Bäumen" widths={[390,580,828]} sizes="40vw" format="webp" quality={78}/>
-  </div>
-  <div class="service-items">
+ <h2 id="leistungen-titel"><span>Was möchten Sie</span> machen lassen?</h2>
+ <div class="selector">
   {offerings.map(s=><article class="service-item">
-   <div><h3><a href={serviceLink(s.index)}>{s.name}</a></h3>
-   <p>{s.brief}</p></div>
-   <a class="text-link" data-pick={s.id} href="#anfrage">Anfragen<span class="sr-only"> für {s.name}</span></a>
+   <h3><button type="button" aria-expanded={s.index===0?'true':'false'} aria-controls={'angebot-'+s.id}>{s.name}</button></h3>
+   <div id={'angebot-'+s.id} hidden={s.index!==0}>
+    <figure class="service-images">
+     <Image src={photo(s.index===0?'bad':s.photo)} alt={s.index===0?'Renoviertes Bad mit bodennaher Dusche und dunklen Armaturen':s.alt} widths={[390,580,828]} sizes="(max-width:810px) 90vw, 48vw" format="webp" quality={82}/>
+     {(s.index===3||s.index===5)&&<figcaption>Symbolbild</figcaption>}
+    </figure>
+    <p>{s.brief}</p>
+    <div class="actions flex flex-wrap items-center">
+     <a class="btn primary" data-pick={s.id} href="#anfrage">Anfragen<span class="sr-only"> für {s.name}</span></a>
+     <a class="btn outline-btn" href={serviceLink(s.index)}>Details<span class="sr-only"> zu {s.name}</span></a>
+    </div>
+   </div>
   </article>)}
-  </div>
  </div>
 </section>
+<script>
+ const tabs=document.querySelectorAll<HTMLButtonElement>('.service-item button')
+ tabs.forEach(b=>b.onclick=()=>{
+  tabs.forEach(item=>{
+   item.setAttribute('aria-expanded',String(item===b))
+   document.getElementById(item.getAttribute('aria-controls')!)!.hidden=item!==b
+  })
+  if(matchMedia('(max-width:810px)').matches&&b.getBoundingClientRect().top<72){
+   window.scrollBy(0,b.getBoundingClientRect().top-88)
+  }
+ })
+</script>

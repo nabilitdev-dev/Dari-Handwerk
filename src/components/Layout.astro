@@ -25,7 +25,7 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
 <html lang="de">
 <head>
  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
- <meta name="theme-color" content="#F7F5EF"/>
+ <meta name="theme-color" content={path==='/'?'#273849':'#ffffff'}/>
  <title>{title}</title><meta name="description" content={description}/>
  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
  <link rel="canonical" href={url.href}/>
@@ -33,15 +33,14 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
  <meta property="og:title" content={title}/><meta property="og:url" content={url.href}/>
  <meta property="og:description" content={description}/><meta property="og:image" content={new URL('/vorschau.jpg',base).href}/>
  {(!import.meta.env.PUBLIC_LIVE || import.meta.env.PUBLIC_LIVE!=='true'||legal)&&<meta name="robots" content="noindex,nofollow"/>}
- <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin/>
- <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin/>
- {path==='/'&&<link rel="preload" href="/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin/>}
+ <link rel="preload" href="/fonts/lora.woff2" as="font" type="font/woff2" crossorigin/>
+ <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin/>
  <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph})}/>
 
 </head>
 <body data-service={section?.id||'allgemein'}>
  <a class="skip" href="#inhalt">Zum Inhalt</a>
- <header class="mast">
+ <header class:list={['mast',path==='/'&&'scenic']}>
  <div class="wrap header-inner flex items-center justify-between">
   <Brand/>
   <nav class="navlinks" id="nav" aria-label="Hauptnavigation">
@@ -58,6 +57,10 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
  <main id="inhalt"><slot/></main>
  <footer>
  <div class="wrap">
+ <div class="closing">
+  <h2>Was steht bei Ihnen an?<br/>Erzählen Sie uns davon.</h2>
+  <a class="btn primary" href={cta}>Angebot anfragen</a>
+ </div>
  <div class="foot-grid grid">
  <div><Brand/><p>Handwerk für Haus und Garten<br/>in Eching und Umgebung.</p></div>
  <div><strong>Leistungen</strong>{services.map((s,i)=><a href={serviceLink(i)}>{s.name}</a>)}</div>
@@ -85,6 +88,13 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
    }))
    const menu=document.querySelector<HTMLButtonElement>('.menu')!
    const head=document.querySelector('header')!
+   const hero=document.querySelector('.hero')
+   if(hero){
+    const backdrop=()=>head.classList.toggle('scenic',window.scrollY<55)
+    backdrop()
+    window.addEventListener('scroll',backdrop,{passive:true})
+    window.addEventListener('pageshow',backdrop)
+   }
    const setMenu=(open:boolean)=>{
      head.classList.toggle('open',open)
      menu.setAttribute('aria-expanded',String(open))
@@ -99,9 +109,16 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
    const bar=document.querySelector<HTMLElement>('.mobile-bar')!
    const form=document.querySelector('.contact')
    if(form){
-    const ob=new IntersectionObserver(([entry])=>{bar.hidden=entry.isIntersecting})
+    const visible=new Set<Element>()
+    const ob=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(entry.isIntersecting)visible.add(entry.target)
+        else visible.delete(entry.target)
+      }
+      bar.hidden=visible.size>0
+    })
     ob.observe(form)
-
+    if(hero) ob.observe(hero.querySelector('.actions')!)
    }
  }
  </script>

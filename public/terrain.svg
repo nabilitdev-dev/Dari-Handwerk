@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="none">
+<defs>
+ <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.85" fill="#322f25"/></pattern>
+ <linearGradient id="distance"><stop stop-color="white"/><stop offset=".48" stop-color="#aaa"/><stop offset="1" stop-color="black"/></linearGradient>
+ <mask id="f"><rect width="1600" height="600" fill="url(#distance)"/></mask>
+</defs>
+<g fill="url(#dots)" opacity=".12" mask="url(#f)">
+ <path d="M0 238L38 211 54 210 88 179 110 169 152 119 188 101 213 76 232 69 249 43 259 48 294 24 318 51 334 47 349 72 385 89 411 120 448 127 512 186 545 172 570 182 584 170 630 209 645 207 672 226 699 224 712 244 731 243 778 279 827 297 847 323 920 356 954 382 1018 390 1123 448 1345 479 1600 566V600H0Z"/>
+ <path opacity=".5" d="M0 124L51 154 80 159 88 179 110 169 152 119 186 138 210 213 266 263 358 355 463 387 533 448 612 480 676 506 800 600H0ZM448 127L521 90 553 73 594 109 616 120 650 157 684 158 719 200 820 262 920 279 1000 303 1238 452 1600 492V600H1460L1190 488 900 392 661 277Z" transform="translate(4 4)"/>
+</g></svg>
