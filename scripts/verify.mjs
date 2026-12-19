@@ -13,7 +13,12 @@ for(const file of list){
  assert.equal((page.match(/<h1(?:\s|>)/g)||[]).length,1,file)
  assert(page.includes('tel:+491638069288')&&page.includes('https://wa.me/491638069288'),file)
  if(!/404|impressum|datenschutz/.test(file))assert(page.includes('id="anfrage"'),file)
- if(file.includes('leistungen'))assert(page.includes('Schritt')&&page.includes('checked'),file)
+ if(!/404|impressum|datenschutz/.test(file)){
+  const fields=[...page.matchAll(/<(?:input|textarea)\b[^>]*\bname="([^"]+)"[^>]*>/g)].filter(m=>!m[0].includes('hidden')).map(m=>m[1]).sort()
+  assert.deepEqual(fields,['message','name','place','reply'],file)
+  assert(page.includes('type="file"')&&page.includes('/api/anfrage'),file)
+  if(file.includes('leistungen'))assert(page.includes('name="service" value="'+file.split(/[\\/]/)[1]+'"'),file)
+ }
  for(const [,target] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
   const [path,id]=target.split('#')
   const targetFile=join(dir,decodeURIComponent(path.split('?')[0]),path.endsWith('/')?'index.html':'')

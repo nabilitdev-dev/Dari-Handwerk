@@ -5,7 +5,7 @@ export const faq:Questions=[
  ['Ist eine Besichtigung nötig?', 'Für viele kleinere Arbeiten reichen zunächst Fotos und Maße. Bei einem Umbau oder einer größeren Außenanlage vereinbaren wir mit Ihnen bei Bedarf einen Termin vor Ort.'],
  ['Übernehmen Sie auch kleine Aufträge?', 'Ja. Sie können uns auch wegen einer einzelnen Tür, eines tropfenden Wasserhahns oder für den Schnitt einer Hecke anfragen.'],
  ['Wann ist ein Termin möglich?', 'Nennen Sie uns Ihren Wunschzeitraum in der Anfrage. Wir prüfen, was sich einrichten lässt. Bei einem festen Übergabetermin rufen Sie am besten direkt an.'],
- ['Ist mein Wohnort im Einsatzgebiet?', 'Wir arbeiten rund um Eching im Landkreis Freising, auch in Neufahrn, Unterschleißheim, Garching und Oberschleißheim. Für andere Orte geben Sie uns einfach die Postleitzahl durch.']
+ ['Ist mein Wohnort im Einsatzgebiet?', 'Wir arbeiten rund um Eching im Landkreis Freising, auch in Neufahrn, Unterschleißheim, Garching und Oberschleißheim. Für andere Orte nennen Sie uns einfach die Postleitzahl.']
 ]
 interface Detail {photo:string; alt:string; intro:string; example:string; works:[string,string][]; questions:Questions; hint:string}
 const details:Detail[]=[
@@ -46,7 +46,15 @@ const details:Detail[]=[
  questions:[['Welche Angaben brauchen Sie für einen Umzug?', 'Nennen Sie uns Start- und Zielort, Etagen, Aufzüge, die ungefähre Menge und Ihren Wunschtermin.'],['Kann ich einzelne Stücke behalten?', 'Ja. Wir stimmen vor der Räumung ab, was bleibt, was transportiert wird und was entsorgt werden soll.']],
  hint:'Z. B. Keller mit etwa 12 m² räumen, Zugang über die Treppe.'}
 ]
-export const offerings=services.map((service,i)=>({...service,...details[i],index:i}))
+const examples=[
+ 'Wir verlegen Böden, ziehen Trockenbauwände ein und renovieren Bäder.',
+ 'Wir schneiden Hecken, legen Beete an und übernehmen die Rasenpflege.',
+ 'Wir pflastern Einfahrten, setzen Zäune und heben Baugruben aus.',
+ 'Wir reinigen Fenster, Dachrinnen, Fassaden und gepflasterte Wege.',
+ 'Wir montieren Regale und Möbel, richten Türen aus und wechseln Beschläge.',
+ 'Wir räumen Keller und Wohnungen, bauen Küchen ab und transportieren Möbel.'
+]
+export const offerings=services.map((service,i)=>({...service,...details[i],index:i,brief:examples[i]}))
 export const projects=[
  {name:'Wohnen unter dem Dach',category:'Innenausbau',image:'dachgeschoss',extra:'ausbau',service:0,desc:'Die sichtbaren Holzbalken geben dem hellen Dachraum seine Form. Der Boden in Holzoptik läuft bis in die niedrigen Nischen unter der Schräge.'},
  {name:'Ein geschützter Platz im Garten',category:'Zaunbau',image:'sichtschutz',extra:'zaun',service:2,desc:'Waagerechte Holzleisten schirmen die Gartendusche ab. Kies, Gräser und die dunklen Pfosten fassen den kleinen Bereich ein.'},
@@ -55,4 +63,3 @@ export const projects=[
  {name:'Ein Bad mit klaren Linien',category:'Badrenovierung',image:'bad',extra:null,service:0,desc:'Helle Flächen treffen auf dunkle Armaturen. Die bodennahe Dusche und der kompakte Waschplatz lassen die Mitte des Bades frei.'},
  {name:'Pool zwischen Gräsern',category:'Außenanlagen',image:'pool',extra:'poolabend',service:2,desc:'Eine Einfassung aus hellem Kies folgt der runden Beckenkante. Abends zeichnet die Beleuchtung die Kontur des Pools nach.'}
 ]
-export const slides=[projects[0],projects[1],projects[3],projects[4]]

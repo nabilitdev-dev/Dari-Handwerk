@@ -77,7 +77,7 @@ export async function handleApi(req:Request,env:Env,live=false){
  if(!live)return result(200,'',true)
  if(!env.RESEND_API_KEY||!env.MAIL_FROM)return result(503)
  const {name,reply,place,message}=parsed.data
- const text=['Anfrage über die Website','Leistung: '+(label||'Anderes Anliegen'),'Ort: '+place,'Name: '+name,'Kontakt: '+reply,'',message].join('\n')
+ const text=['Anfrage über die Website','Leistung: '+(label||'Anderes Anliegen'),'PLZ: '+place,'Name: '+name,'Kontakt: '+reply,'',message].join('\n')
  try{
   if(await db!.prepare('SELECT id FROM accepted WHERE id=?').bind(id).first())return result(200)
   const attachments=[]

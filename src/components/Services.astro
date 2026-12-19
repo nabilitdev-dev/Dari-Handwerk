@@ -1,56 +1,22 @@
 ---
 import {Image} from 'astro:assets'
-import Plus from '@lucide/astro/icons/plus'
 import {offerings} from '../lib/content'
 import {serviceLink} from '../lib/contact'
 import {photo} from '../lib/photos'
 ---
-<section id="leistungen" class="section wrap service-picker">
- <div class="kicker">Unsere Leistungen</div>
- <h2>Was möchten Sie <em>machen lassen?</em></h2>
+<section id="leistungen" class="section wrap service-picker" aria-labelledby="leistungen-titel">
+ <div class="kicker">Leistungen</div>
+ <h2 id="leistungen-titel">Was möchten Sie <em>machen lassen?</em></h2>
  <div class="selector grid">
   <div class="service-images">
-  {offerings.map((item,i)=><figure hidden={!!i}>
-    <Image src={photo(item.photo)} alt={item.alt} widths={[440,750,980]} sizes="(max-width:760px) 90vw, 40vw" format="webp"/>
-    {item.index===3||item.index===5?<figcaption>Symbolbild</figcaption>:null}
-  </figure>)}
+   <Image src={photo('hochbeet')} alt="Hochbeete aus Holz entlang eines Gartenzauns mit zwei kleinen Bäumen" widths={[390,580,828]} sizes="40vw" format="webp" quality={78}/>
   </div>
   <div class="service-items">
-  {offerings.map((s,i)=><div class:list={['service-item',{chosen:i===0}]}>
-   <h3><button type="button" aria-expanded={i===0?'true':'false'} aria-controls={'details-'+i}>{s.name}<Plus size={22} stroke-width={1.4}/></button></h3>
-   <div id={'details-'+i} class="description" hidden={!!i}>
-    <p>{s.intro}</p>
-    <div class="flex flex-wrap gap-x-7 gap-y-3">
-    <a class="text-link" href={serviceLink(i)}>Mehr erfahren<span class="sr-only"> über {s.name}</span></a>
-    <a class="text-link" data-pick={s.id} href="#anfrage">Direkt anfragen<span class="sr-only"> für {s.name}</span></a>
-    </div>
-   </div>
-  </div>)}
+  {offerings.map(s=><article class="service-item">
+   <div><h3><a href={serviceLink(s.index)}>{s.name}</a></h3>
+   <p>{s.brief}</p></div>
+   <a class="text-link" data-pick={s.id} href="#anfrage">Anfragen<span class="sr-only"> für {s.name}</span></a>
+  </article>)}
   </div>
  </div>
 </section>
-<script>
-document.addEventListener('astro:page-load',()=>{
- document.querySelectorAll<HTMLAnchorElement>('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
-  const section=document.querySelector<HTMLElement>('#anfrage')!
-  section.dataset.choice=a.dataset.pick
-  window.dispatchEvent(new Event('picked-service'))
- }))
- const rows=Array.from(document.querySelectorAll<HTMLElement>('.service-item'))
- const pics=Array.from(document.querySelectorAll<HTMLElement>('.service-images figure'))
- rows.forEach((row,i)=>{
-  const button=row.querySelector('button')!
-  button.onclick=()=>{
-   const collapse=row.classList.contains('chosen')
-   rows.forEach((el,j)=>{
-    const selected=!collapse&&i===j
-    el.classList.toggle('chosen',selected)
-    el.querySelector('button')!.setAttribute('aria-expanded',String(selected))
-    el.querySelector<HTMLElement>('.description')!.hidden=!selected
-    pics[j].hidden=j!==i
-   })
-   if(button.getBoundingClientRect().top<0)button.scrollIntoView({block:'start'})
-  }
- })
-})
-</script>

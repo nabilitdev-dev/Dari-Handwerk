@@ -4,7 +4,7 @@ import {handleApi} from '../worker/api.ts'
 const origin='https://local.example'
 function post(overrides={},files=[],source=origin){
  const form=new FormData()
- for(const [k,v] of Object.entries({id:crypto.randomUUID(),service:'reinigung',place:'Eching',name:'Beispiel',reply:'test@example.com',message:'Fenster reinigen',...overrides}))form.set(k,v)
+ for(const [k,v] of Object.entries({id:crypto.randomUUID(),service:'reinigung',place:'85386',name:'Beispiel',reply:'test@example.com',message:'Fenster reinigen',...overrides}))form.set(k,v)
  for(const f of files)form.append('photos',f)
  return new Request(origin+'/api/anfrage',{method:'POST',headers:{origin:source},body:form})
 }
@@ -15,7 +15,7 @@ test('preview never emails or counts', async()=>{
  assert.equal((await handleApi(post({reply:'0163 / 8069288'}),{})).status,200)
 })
 test('invalid input, cross-site, bot and files',async()=>{
- for(const bad of [{place:''},{service:'bad'},{reply:'hi'},{website:'spam'},{message:'   '},{id:'invalid'}])assert.equal((await handleApi(post(bad),{})).status,422)
+ for(const bad of [{place:''},{place:'Eching'},{place:'1234'},{place:'123456'},{service:'bad'},{reply:'hi'},{website:'spam'},{message:'   '},{id:'invalid'}])assert.equal((await handleApi(post(bad),{})).status,422)
  assert.equal((await handleApi(post({},[],'https://outside.example'),{})).status,403)
  for(const pics of [[new File(['test'],'a.jpg',{type:'image/jpeg'})],Array(4).fill(jpeg),[new File([new Uint8Array(3145729)],'a.jpg',{type:'image/jpeg'})]])assert.equal((await handleApi(post({},pics),{})).status,422)
  assert.equal((await handleApi(post(),{},true)).status,503)

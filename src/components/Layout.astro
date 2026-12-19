@@ -8,7 +8,7 @@ import X from '@lucide/astro/icons/x'
 import Mail from '@lucide/astro/icons/mail'
 import WhatsApp from './WhatsApp.astro'
 import {contacts,whatsapp,areas,services,serviceLink} from '../lib/contact'
-import { ClientRouter } from 'astro:transitions'
+
 interface Props{title:string;description:string; service?:number; legal?:boolean}
 const {title,description,service,legal=false}=Astro.props
 const section=typeof service==='number'?services[service]:undefined
@@ -37,7 +37,7 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
  <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin/>
  {path==='/'&&<link rel="preload" href="/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin/>}
  <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph})}/>
- <ClientRouter fallback="none"/>
+
 </head>
 <body data-service={section?.id||'allgemein'}>
  <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -50,7 +50,7 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
   </nav>
   <div class="top-contact flex items-center">
     <a class="phone flex items-center gap-2.5" href={contacts.dial}><Phone size={18} stroke-width={1.75}/>{contacts.phone}</a>
-    <a class="btn primary head-cta" href={cta}>Projekt anfragen</a>
+    <a class="btn primary head-cta" href={cta}>Angebot anfragen</a>
     <button class="menu" type="button" aria-controls="nav" aria-label="Menü öffnen" aria-expanded="false"><Menu/><X/></button>
   </div>
  </div>
@@ -74,29 +74,35 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
  <aside class="mobile-bar" aria-label="Schnellkontakt"><a href={contacts.dial}><Phone size={18}/>Anrufen</a><a href={whatsapp(section?.name)} target="_blank" rel="noopener noreferrer"><WhatsApp/>WhatsApp</a><a href={cta}>Anfragen</a></aside>
  <script>
  import { trackLinks } from '../lib/contact'
- import { initMotion } from '../lib/motion'
+
  trackLinks(document)
- document.addEventListener('astro:page-load',()=>{
-   initMotion()
+ {
+   const section=document.querySelector<HTMLElement>('#anfrage')
+   document.querySelectorAll<HTMLAnchorElement>('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
+    if(!section)return
+    section.dataset.choice=a.dataset.pick
+    window.dispatchEvent(new Event('picked-service'))
+   }))
    const menu=document.querySelector<HTMLButtonElement>('.menu')!
    const head=document.querySelector('header')!
    const setMenu=(open:boolean)=>{
      head.classList.toggle('open',open)
      menu.setAttribute('aria-expanded',String(open))
      menu.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')
+     if(open)document.querySelector<HTMLElement>('#nav a')?.focus()
    }
    menu.onclick=()=>setMenu(!head.classList.contains('open'))
    head.querySelectorAll('a').forEach(x=>x.addEventListener('click',()=>setMenu(false)))
    document.onkeydown=e=>{if(e.key==='Escape'&&head.classList.contains('open')){setMenu(false);menu.focus()}}
    document.onclick=e=>{if(e.target instanceof Node&&!head.contains(e.target))setMenu(false)}
    head.addEventListener('focusout',e=>{if(e.relatedTarget instanceof Node&&!head.contains(e.relatedTarget))setMenu(false)})
-   const bar=document.querySelector('.mobile-bar')!
+   const bar=document.querySelector<HTMLElement>('.mobile-bar')!
    const form=document.querySelector('.contact')
    if(form){
-    const ob=new IntersectionObserver(([entry])=>bar.classList.toggle('off',entry.isIntersecting))
+    const ob=new IntersectionObserver(([entry])=>{bar.hidden=entry.isIntersecting})
     ob.observe(form)
-    document.addEventListener('astro:before-swap',()=>ob.disconnect(),{once:true})
+
    }
- })
+ }
  </script>
 </body></html>

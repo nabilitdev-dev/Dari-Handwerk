@@ -2,52 +2,83 @@
 import {Image} from 'astro:assets'
 import {photo} from '../lib/photos'
 import {projects} from '../lib/content'
-import {serviceLink} from '../lib/contact'
+import {serviceLink,services} from '../lib/contact'
 import X from '@lucide/astro/icons/x'
-import Maximize from '@lucide/astro/icons/maximize-2'
 const {full=false}=Astro.props
-const list=full?projects:[projects[1],projects[0],projects[3]]
+const list=full?projects.slice(1):[projects[1],projects[2],projects[3]]
+const pair=[
+ {image:'ausbau',label:'Vorher',alt:'Dachgeschoss mit provisorisch abgedeckten Balken und noch unverkleidetem Unterboden.'},
+ {image:'dachgeschoss',label:'Nachher',alt:'Der verlegte Boden und die freigelegten Balken im fertigen Dachgeschoss.'}
+]
 ---
 <section class:list={['works section',{full}]} id="projekte">
  <div class="wrap">
  <div class="row-title flex flex-wrap items-end justify-between">
-  <div><div class="kicker">Projekte</div>
-  {full?<h1>Unsere <em>Arbeiten.</em></h1>:<h2>Ausgewählte <em>Arbeiten.</em></h2>}</div>
+  <div><div class="kicker">Referenzen</div>
+  {full?<h1>Unsere <em>Projekte</em></h1>:<h2>Arbeiten von <em>Dari Handwerk</em></h2>}</div>
   {!full&&<a href="/projekte/" class="text-link">Alle Projekte ansehen</a>}
  </div>
+ <article class="feature-project">
+  <div class="pair">
+   {pair.map(p=><figure>
+    <a class="enlarge" href={photo(p.image).src} aria-haspopup="dialog" aria-label={p.label+' – Dachgeschoss vergrößern'}>
+      <Image src={photo(p.image)} alt={p.alt} priority={full} widths={[360,540,700,830]} sizes="(max-width:620px) 88vw,43vw" quality={82} format="webp"/>
+      <span>{p.label}</span>
+    </a>
+   </figure>)}
+  </div>
+  <div class="feature-caption">
+   <div><h3>Dachgeschoss ausbauen</h3><p>Die Holzbalken blieben sichtbar. Den neuen Boden haben wir bis unter die Schrägen verlegt.</p></div>
+   <a class="text-link" href={serviceLink(0)+'#anfrage'}>Dachausbau anfragen</a>
+  </div>
+ </article>
  <div class="portfolio grid">
  {list.map((p,i)=><article>
    <button class="view-project" type="button" aria-haspopup="dialog" aria-label={'Projekt ansehen: '+p.name} aria-controls={'werk-'+i}>
-     <Image src={photo(p.image)} alt={p.desc} priority={full&&i<2} width={Math.min(760,photo(p.image).width)} height={Math.round(Math.min(760,photo(p.image).width)*(full?.84:1.24))} quality={76} widths={[320,480,620,760]} sizes={full?'(max-width: 760px) 90vw,42vw':'(max-width:760px) 90vw,30vw'} format="webp"/>
-     <span><Maximize size={18}/></span>
+     <Image src={photo(p.image)} alt={p.desc} width={Math.min(760,photo(p.image).width)} height={Math.round(Math.min(760,photo(p.image).width)*1.1)} quality={76} widths={[320,480,620,760]} sizes="(max-width:760px) 90vw,30vw" format="webp"/>
    </button>
    <p class="meta">{p.category}</p><h3>{p.name}</h3>
-   {full&&<><p>{p.desc}</p><a class="text-link" href={serviceLink(p.service)}>Zur Leistung</a></>}
+   {full&&<><p>{p.desc}</p><a class="text-link" href={serviceLink(p.service)}>{services[p.service].name}</a></>}
    <dialog id={'werk-'+i} aria-labelledby={'title-'+i}>
     <form method="dialog"><button class="dismiss" aria-label="Schließen"><X/></button></form>
     <div class="project-detail">
      <div class="lightbox-photo">
      <Image src={photo(p.image)} alt={p.desc} format="webp"/>
-     {p.extra&&<Image src={photo(p.extra)} alt={p.image==='dachgeschoss'?'Dachraum vor der Bodenverlegung':p.image==='pool'?'Abendbeleuchtung am Pool':'Rückseite des Holzsichtschutzes'} format="webp" hidden/>}
+     {p.extra&&<Image src={photo(p.extra)} alt={p.image==='pool'?'Abendbeleuchtung am Pool':'Rückseite des Holzsichtschutzes'} format="webp" hidden/>}
      </div>
      <div class="detail-text">
      <div class="kicker">{p.category}</div>
      <h2 id={'title-'+i}>{p.name}</h2><p>{p.desc}</p>
-     {p.extra&&<button class="text-link toggle-photo" aria-pressed="false" type="button" data-label={p.image==='dachgeschoss'?'Vor der Verlegung ansehen':p.image==='pool'?'Bei Nacht ansehen':'Andere Seite ansehen'}>{p.image==='dachgeschoss'?'Vor der Verlegung ansehen':p.image==='pool'?'Bei Nacht ansehen':'Andere Seite ansehen'}</button>}
+     {p.extra&&<button class="text-link toggle-photo" aria-pressed="false" type="button" data-label={p.image==='pool'?'Bei Nacht ansehen':'Andere Seite ansehen'}>{p.image==='pool'?'Bei Nacht ansehen':'Andere Seite ansehen'}</button>}
      <a class="btn primary" href={serviceLink(p.service)+'#anfrage'}>Ähnliches anfragen</a>
      </div>
     </div>
    </dialog>
   </article>)}
  </div>
+ <dialog id="comparison-large" aria-label="Dachgeschoss im Vergleich">
+  <form method="dialog"><button class="dismiss" aria-label="Schließen"><X/></button></form>
+  <div class="large-photo">
+   {pair.map(p=><Image src={photo(p.image)} alt={p.alt} format="webp" hidden/>)}
+  </div>
+  <div class="large-controls" role="group" aria-label="Aufnahme auswählen">{pair.map(p=><button type="button" aria-pressed="false">{p.label}</button>)}</div>
+ </dialog>
  </div>
 </section>
 <script>
-document.addEventListener('astro:page-load',()=>{
+ const dialog=document.querySelector<HTMLDialogElement>('#comparison-large')!
+ const options=dialog.querySelectorAll<HTMLButtonElement>('.large-controls button')
+ const choose=(index:number)=>{
+  dialog.querySelectorAll('img').forEach((photo,i)=>photo.hidden=index!==i)
+  options.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)))
+ }
+ options.forEach((button,index)=>button.onclick=()=>choose(index))
+ document.querySelectorAll<HTMLAnchorElement>('.enlarge').forEach((link,index)=>link.onclick=e=>{
+  e.preventDefault();choose(index);dialog.showModal()
+ })
  document.querySelectorAll<HTMLButtonElement>('.view-project').forEach(button=>{
  const modal=document.getElementById(button.getAttribute('aria-controls')!) as HTMLDialogElement
  button.onclick=()=>modal.showModal()
- modal.onclick=e=>{if(e.target===modal)modal.close()}
  const other=modal.querySelector<HTMLButtonElement>('.toggle-photo')
  if(other)other.onclick=()=>{
   modal.querySelectorAll<HTMLImageElement>('img').forEach(img=>img.hidden=!img.hidden)
@@ -56,5 +87,5 @@ document.addEventListener('astro:page-load',()=>{
   other.textContent=pressed?'Zurück zum ersten Bild':other.dataset.label!
  }
  })
-})
+ document.querySelectorAll('dialog').forEach(modal=>modal.onclick=e=>{if(e.target===modal)modal.close()})
 </script>
