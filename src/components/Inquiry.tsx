@@ -2,6 +2,8 @@ import {useEffect,useRef,useState} from 'react'
 import {useForm} from 'react-hook-form'
 import {services,whatsapp,contacts} from '../lib/contact'
 import {validReply,fileIssue,postalCode} from '../lib/fields'
+const pages=import.meta.env.PUBLIC_GITHUB_PAGES==='true'
+const base=(import.meta.env.PUBLIC_SITE_BASE||'')
 type Inputs={place:string;message:string;name:string;reply:string;website:string}
 type Props={initial?:string;hints:string[];live:boolean}
 export default function Inquiry({initial,hints,live}:Props){
@@ -31,6 +33,13 @@ export default function Inquiry({initial,hints,live}:Props){
  async function send(values:Inputs){
   if(lock.current)return
   if(problem){upload.current?.focus();return}
+  if(pages){
+   const subject='Angebotsanfrage'+(selected?' – '+selected:'')
+   const body='Name: '+values.name+'\nKontakt: '+values.reply+'\nPLZ: '+values.place+'\nLeistung: '+(selected||'Allgemein')+'\n\n'+values.message
+   window.location.href='mailto:'+contacts.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+   done(true)
+   return
+  }
   const data=new FormData()
   Object.entries(values).forEach(([k,v])=>data.append(k,v))
   data.append('service',service)
@@ -49,8 +58,8 @@ export default function Inquiry({initial,hints,live}:Props){
  }
  return <div className="inquiry">
  {sent?<div role="status" className="done">
-  <h3 ref={status} tabIndex={-1}>{live?'Vielen Dank für Ihre Anfrage.':'Test erfolgreich.'}</h3>
-  <p>{live?'Ihre Nachricht wurde zum Versand angenommen. Wir melden uns über den angegebenen Kontakt.':'Die Angaben wurden geprüft. Im Vorschaumodus wird keine Nachricht versendet.'}</p>
+  <h3 ref={status} tabIndex={-1}>{pages?'E-Mail-Entwurf vorbereitet.':live?'Vielen Dank für Ihre Anfrage.':'Test erfolgreich.'}</h3>
+  <p>{pages?'Bitte senden Sie die Nachricht in Ihrem E-Mail-Programm ab.':live?'Ihre Nachricht wurde zum Versand angenommen. Wir melden uns über den angegebenen Kontakt.':'Die Angaben wurden geprüft. Im Vorschaumodus wird keine Nachricht versendet.'}</p>
   <button type="button" className="text-link" onClick={()=>{pick(initial||'sonstiges');done(false);requestAnimationFrame(()=>document.getElementById('anfrage-name')?.focus())}}>Neue Anfrage</button>
  </div>:<form method="post" action="/api/anfrage" encType="multipart/form-data" noValidate onChange={()=>{id.current=''}} onSubmit={handleSubmit(send)} aria-label="Angebot anfragen">
   <input {...register('website')} type="text" tabIndex={-1} autoComplete="off" hidden aria-label="Leer lassen"/>
@@ -75,7 +84,7 @@ export default function Inquiry({initial,hints,live}:Props){
    <textarea id="projekt" required {...register('message',{validate:v=>v.trim().length>=5})} maxLength={2000} rows={4} aria-invalid={!!errors.message} aria-describedby={errors.message?'project-error':undefined} placeholder={hints[idx]||'Zum Beispiel: 35 m² Laminat verlegen. Der alte Boden muss noch raus.'}/>
    {errors.message&&<small id="project-error" role="alert">Bitte beschreiben Sie das Vorhaben mit mindestens fünf Zeichen.</small>}
   </div>
-  <div className="photo-upload">
+  {!pages&&<div className="photo-upload">
    <label htmlFor="photos">Fotos hinzufügen (optional)</label>
    <input id="photos" ref={upload} type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby={problem?'photo-info photo-error':'photo-info'} aria-invalid={!!problem} onChange={e=>{
     const incoming=Array.from(e.target.files||[]);e.target.value=''
@@ -85,12 +94,13 @@ export default function Inquiry({initial,hints,live}:Props){
    <p className="fine" id="photo-info">Bis zu 3 Bilder, je 3 MB · JPG, PNG oder WebP</p>
    {problem&&<small role="alert" id="photo-error">{problem} <button type="button" onClick={()=>{notify('');upload.current?.focus()}}>Auswahl verwerfen</button></small>}
    <div aria-live="polite">{files.map((f,i)=><div className="file" key={i}><span>{f.name}</span><button aria-label={'Entfernen: '+f.name} type="button" onClick={()=>{notify('');add(files.filter((_,k)=>k!==i));id.current='';upload.current?.focus()}}>Entfernen</button></div>)}</div>
-  </div>
-  <p className="fine">Ihre Angaben verwenden wir zur Bearbeitung Ihrer Anfrage. <a target="_blank" rel="noopener" href="/datenschutz/">Datenschutzhinweise</a></p>
+  </div>}
+  <p className="fine">Ihre Angaben verwenden wir zur Bearbeitung Ihrer Anfrage. <a target="_blank" rel="noopener" href={base+"/datenschutz/"}>Datenschutzhinweise</a></p>
   {failure&&<small role="alert">{failure} <a href={contacts.dial}>Anrufen</a> oder <a href={whatsapp(selected)} target="_blank" rel="noopener noreferrer">WhatsApp nutzen</a>.</small>}
+  {pages&&<p className="fine">Fotos können Sie im E-Mail-Programm anhängen.</p>}
   <div className="send-row">
-   <button type="submit" className="btn primary" aria-describedby={live?undefined:'test-mode'}>{busy?'Wird geprüft …':live?'Angebot anfragen':'Anfrage testen'}</button>
-   {!live&&<span id="test-mode">Testmodus · Kein Versand</span>}
+   <button type="submit" className="btn primary" aria-describedby={live?undefined:'test-mode'}>{pages?'E-Mail vorbereiten':busy?'Wird geprüft …':live?'Angebot anfragen':'Anfrage testen'}</button>
+   {!live&&!pages&&<span id="test-mode">Testmodus · Kein Versand</span>}
   </div>
   </fieldset>
  </form>}

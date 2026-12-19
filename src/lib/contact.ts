@@ -14,6 +14,7 @@ export const services=[
 ]
 export const serviceLink=(i:number)=>'/leistungen/'+services[i].id+'/'
 export function trackLinks(root:Document){
+ if(import.meta.env.PUBLIC_GITHUB_PAGES==='true')return
  root.addEventListener('click',event=>{
   if(!(event.target instanceof Element))return
   const link=event.target.closest('a')

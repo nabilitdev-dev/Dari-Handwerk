@@ -32,7 +32,7 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
  <meta property="og:type" content="website"/><meta property="og:locale" content="de_DE"/>
  <meta property="og:title" content={title}/><meta property="og:url" content={url.href}/>
  <meta property="og:description" content={description}/><meta property="og:image" content={new URL('/vorschau.jpg',base).href}/>
- {(!import.meta.env.PUBLIC_LIVE || import.meta.env.PUBLIC_LIVE!=='true'||legal)&&<meta name="robots" content="noindex,nofollow"/>}
+ {((import.meta.env.PUBLIC_GITHUB_PAGES!=='true' && (!import.meta.env.PUBLIC_LIVE || import.meta.env.PUBLIC_LIVE!=='true'))||legal)&&<meta name="robots" content="noindex,nofollow"/>}
  <link rel="preload" href="/fonts/lora.woff2" as="font" type="font/woff2" crossorigin/>
  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin/>
  <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph})}/>
