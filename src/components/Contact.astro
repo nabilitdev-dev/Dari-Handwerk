@@ -2,7 +2,7 @@
 import {contacts,whatsapp} from '../lib/contact'
 import {offerings} from '../lib/content'
 import Inquiry from './Inquiry'
-const {service,full=false}=Astro.props
+const {service,full=false,hint}=Astro.props
 const current=service!==undefined?offerings[service]:undefined
 ---
 <section class="contact section" id="anfrage" tabindex="-1" aria-label="Angebot anfragen">
@@ -17,6 +17,6 @@ const current=service!==undefined?offerings[service]:undefined
    <a href={'mailto:'+contacts.email}>{contacts.email}</a>
   </div>
  </div>
- <div class="form-area"><Inquiry client:visible={{rootMargin:'650px'}} initial={current?.id} hints={offerings.map(o=>o.hint)} live={import.meta.env.PUBLIC_LIVE==='true'}/></div>
+ <div class="form-area"><Inquiry client:visible={{rootMargin:'650px'}} initial={current?.id} hints={offerings.map(o=>o.index===service&&hint?hint:o.hint)} live={import.meta.env.PUBLIC_LIVE==='true'}/></div>
  </div>
 </section>

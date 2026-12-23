@@ -1,0 +1,34 @@
+---
+const {outside=false}=Astro.props
+---
+<section class="wrap section duo grid measure" aria-labelledby="measure-title">
+ <div>
+  <div class="kicker">Flächenrechner</div>
+  <h2 id="measure-title">{outside?'Wie groß ist die Einfahrt?':'Wie viele Quadratmeter hat der Raum?'}</h2>
+  <p>Tragen Sie die Maße eines Rechtecks in Metern ein. Bei mehreren Teilflächen rechnen Sie jede für sich und addieren die Ergebnisse.</p>
+ </div>
+ <div class="measure-inputs">
+  <label>Länge in Metern<input inputmode="decimal" type="text" maxlength="10" placeholder="5" autocomplete="off"/></label>
+  <label>Breite in Metern<input inputmode="decimal" type="text" maxlength="10" placeholder="4" autocomplete="off"/></label>
+  <output aria-live="polite" aria-atomic="true">Länge × Breite = Fläche in m²</output>
+  <p>Das Ergebnis ist die reine Fläche ohne Verschnitt.</p>
+ </div>
+</section>
+<script>
+ const numbers=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2})
+ document.querySelectorAll('.measure-inputs').forEach(section=>{
+  const fields=Array.from(section.querySelectorAll('input'))
+  const output=section.querySelector('output')!
+  const initial=output.textContent
+  section.addEventListener('input',()=>{
+   const values=fields.map(f=>f.value.trim().replace(',','.'))
+   if(values.some(v=>v==='')){output.textContent=initial;return}
+   if(values.some(v=>!/^\d*\.?\d+$/.test(v)||Number(v)<=0)){
+    output.textContent='Bitte zwei positive Maße eingeben, zum Beispiel 3,50 und 4.'
+    return
+   }
+   const area=Number(values[0])*Number(values[1])
+   output.textContent='Fläche: '+(area<0.01?'unter 0,01':numbers.format(area))+' m²'
+  })
+ })
+</script>

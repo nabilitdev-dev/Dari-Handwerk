@@ -9,17 +9,33 @@ import Mail from '@lucide/astro/icons/mail'
 import WhatsApp from './WhatsApp.astro'
 import {contacts,whatsapp,areas,services,serviceLink} from '../lib/contact'
 
-interface Props{title:string;description:string; service?:number; legal?:boolean}
-const {title,description,service,legal=false}=Astro.props
+interface Props{
+ title:string;description:string;service?:number;legal?:boolean
+ trail?:[string,string][];article?:{headline:string;image:string}
+}
+const {title,description,service,legal=false,trail,article}=Astro.props
 const section=typeof service==='number'?services[service]:undefined
 const path=Astro.url.pathname
 const base=Astro.site!
 const url=new URL(path,base)
-const nav=[['Leistungen','/#leistungen'],['Projekte','/projekte/'],['Über uns','/ueber-uns/'],['Kontakt','/kontakt/']]
+const nav=[['Leistungen','/#leistungen'],['Projekte','/projekte/'],['Ratgeber','/ratgeber/'],['Über uns','/ueber-uns/'],['Kontakt','/kontakt/']]
 const cta=legal?'/kontakt/#anfrage':'#anfrage'
 const business={'@type':'HomeAndConstructionBusiness','@id':new URL('/#betrieb',base).href,name:'Dari Handwerk',url:base.href,telephone:'+491638069288',email:contacts.email,areaServed:areas.map(name=>({'@type':'City',name}))}
-const graph:object[]=[business]
-if(section)graph.push({'@type':'Service',name:section.name,description,url:url.href,provider:{'@id':business['@id']},areaServed:business.areaServed})
+const siteID=new URL('/#website',base).href
+const crumbs=trail?[['Startseite','/'],...trail]:undefined
+const image=new URL(article?.image||'/vorschau.jpg',base).href
+const graph:object[]=[
+ business,
+ {'@type':'WebSite','@id':siteID,url:base.href,name:business.name,inLanguage:'de-DE',publisher:{'@id':business['@id']}},
+ {'@type':path==='/ratgeber/'?'CollectionPage':'WebPage','@id':url.href+'#seite',url:url.href,name:title,description,
+   isPartOf:{'@id':siteID},inLanguage:'de-DE',breadcrumb:crumbs?{'@id':url.href+'#pfad'}:undefined}
+]
+if(crumbs)graph.push({'@type':'BreadcrumbList','@id':url.href+'#pfad',itemListElement:crumbs.map(([name,href],i)=>({'@type':'ListItem',position:i+1,name,item:new URL(href,base).href}))})
+if(section)graph.push({'@type':'Service','@id':new URL(serviceLink(service!)+'#leistung',base).href,name:section.name,
+ description:article?undefined:description,url:new URL(serviceLink(service!),base).href,provider:{'@id':business['@id']},areaServed:business.areaServed})
+if(article)graph.push({'@type':'Article','@id':url.href+'#artikel',mainEntityOfPage:{'@id':url.href+'#seite'},
+ headline:article.headline,image,description,inLanguage:'de-DE',author:{'@id':business['@id']},publisher:{'@id':business['@id']},
+ about:{'@id':new URL(serviceLink(service!)+'#leistung',base).href}})
 ---
 <!doctype html>
 <html lang="de">
@@ -29,9 +45,10 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
  <title>{title}</title><meta name="description" content={description}/>
  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
  <link rel="canonical" href={url.href}/>
- <meta property="og:type" content="website"/><meta property="og:locale" content="de_DE"/>
+ <link rel="sitemap" type="application/xml" href="/sitemap-index.xml"/>
+ <meta property="og:type" content={article?'article':'website'}/><meta property="og:locale" content="de_DE"/>
  <meta property="og:title" content={title}/><meta property="og:url" content={url.href}/>
- <meta property="og:description" content={description}/><meta property="og:image" content={new URL('/vorschau.jpg',base).href}/>
+ <meta property="og:description" content={description}/><meta property="og:image" content={image}/>
  {((import.meta.env.PUBLIC_GITHUB_PAGES!=='true' && (!import.meta.env.PUBLIC_LIVE || import.meta.env.PUBLIC_LIVE!=='true'))||legal)&&<meta name="robots" content="noindex,nofollow"/>}
  <link rel="preload" href="/fonts/lora.woff2" as="font" type="font/woff2" crossorigin/>
  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin/>
@@ -44,7 +61,7 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
  <div class="wrap header-inner flex items-center justify-between">
   <Brand/>
   <nav class="navlinks" id="nav" aria-label="Hauptnavigation">
-   {nav.map(([label,href])=><a href={href} aria-current={path===href?'page':undefined} class:list={[section&&label==='Leistungen'&&'active']}>{label}</a>)}
+   {nav.map(([label,href])=><a href={href} aria-current={path===href?'page':undefined} class:list={[((section&&!article&&label==='Leistungen')||(article&&label==='Ratgeber'))&&'active']}>{label}</a>)}
    <a class="nav-contact" href={contacts.dial}><Phone size={18}/>{contacts.phone}</a>
   </nav>
   <div class="top-contact flex items-center">
@@ -54,7 +71,11 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
   </div>
  </div>
  </header>
- <main id="inhalt"><slot/></main>
+ <main id="inhalt">
+ {crumbs&&<nav aria-label="Seitenpfad" class="crumbs wrap">
+  <ol>{crumbs.map(([label,href],i)=><li>{i===crumbs.length-1?<span aria-current="page">{label}</span>:<a href={href}>{label}</a>}</li>)}</ol>
+ </nav>}
+ <slot/></main>
  <footer>
  <div class="wrap">
  <div class="closing">
@@ -64,7 +85,7 @@ if(section)graph.push({'@type':'Service',name:section.name,description,url:url.h
  <div class="foot-grid grid">
  <div><Brand/><p>Handwerk für Haus und Garten<br/>in Eching und Umgebung.</p></div>
  <div><strong>Leistungen</strong>{services.map((s,i)=><a href={serviceLink(i)}>{s.name}</a>)}</div>
- <div><strong>Dari Handwerk</strong>{nav.slice(1).map(([l,h])=><a href={h}>{l}</a>)}<a href="/#fragen">Häufige Fragen</a></div>
+ <div><strong>Dari Handwerk</strong>{nav.slice(1).map(([l,h])=><a href={h}>{l}</a>)}<a href="/einsatzgebiet/">Einsatzgebiet</a><a href="/#fragen">Häufige Fragen</a></div>
  <div><strong>Direkt erreichen</strong>
  <a href={contacts.dial}><Phone size={16}/> {contacts.phone}</a>
  <a href={whatsapp(section?.name)} target="_blank" rel="noopener noreferrer"><WhatsApp/> WhatsApp</a>

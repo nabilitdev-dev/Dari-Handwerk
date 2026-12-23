@@ -99,7 +99,7 @@ export default function Inquiry({initial,hints,live}:Props){
   {failure&&<small role="alert">{failure} <a href={contacts.dial}>Anrufen</a> oder <a href={whatsapp(selected)} target="_blank" rel="noopener noreferrer">WhatsApp nutzen</a>.</small>}
   {pages&&<p className="fine">Fotos können Sie im E-Mail-Programm anhängen.</p>}
   <div className="send-row">
-   <button type="submit" className="btn primary" aria-describedby={live?undefined:'test-mode'}>{pages?'E-Mail vorbereiten':busy?'Wird geprüft …':live?'Angebot anfragen':'Anfrage testen'}</button>
+   <button type="submit" className="btn primary" aria-describedby={live||pages?undefined:'test-mode'}>{pages?'E-Mail vorbereiten':busy?'Wird geprüft …':live?'Angebot anfragen':'Anfrage testen'}</button>
    {!live&&!pages&&<span id="test-mode">Testmodus · Kein Versand</span>}
   </div>
   </fieldset>

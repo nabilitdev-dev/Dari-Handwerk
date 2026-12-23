@@ -1,0 +1,29 @@
+---
+import {Image} from 'astro:assets'
+import Layout from '../../components/Layout.astro'
+import Contact from '../../components/Contact.astro'
+import {guides,guideLink} from '../../lib/guides'
+import {photo} from '../../lib/photos'
+---
+<Layout title="Ratgeber für Haus und Garten in Eching | Dari Handwerk"
+ description="Welche Maße braucht der Bodenleger? Was kostet eine Kellerräumung? Sechs praktische Ratgeber mit Beispielen und Flächenrechner von Dari Handwerk."
+ trail={[['Ratgeber','/ratgeber/']]}>
+ <section class="wrap section guide-index">
+  <div class="row-title flex flex-wrap items-end justify-between">
+   <div><h1>Ratgeber für Haus und Garten</h1>
+    <p>Was lässt sich vorab ausmessen? Welche Fotos helfen weiter? Hier finden Sie Beispiele für Arbeiten im Haus und auf dem Grundstück.</p>
+   </div>
+   <a class="btn outline-btn" href="/einsatzgebiet/">Unser Einsatzgebiet</a>
+  </div>
+  <div class="guide-directory grid">
+   <figure><Image src={photo('hochbeet')} alt="Hochbeete aus Holz und zwei kleine Bäume am Gartenzaun" widths={[400,680,820]} sizes="(max-width:810px) 90vw, 40vw" priority format="webp"/></figure>
+   <div>
+    {guides.map(g=><a href={guideLink(g)}>
+      <span>{g.label}</span>
+      <h2>{g.heading}</h2>
+    </a>)}
+   </div>
+  </div>
+ </section>
+ <Contact/>
+</Layout>
