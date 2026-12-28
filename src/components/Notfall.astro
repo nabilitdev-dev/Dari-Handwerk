@@ -1,0 +1,33 @@
+---
+import KeyRound from '@lucide/astro/icons/key-round'
+import Phone from '@lucide/astro/icons/phone'
+import ShieldCheck from '@lucide/astro/icons/shield-check'
+import Timer from '@lucide/astro/icons/timer'
+import Sparkles from '@lucide/astro/icons/sparkles'
+import Euro from '@lucide/astro/icons/euro'
+import CalendarCheck from '@lucide/astro/icons/calendar-check'
+import UserRoundCheck from '@lucide/astro/icons/user-round-check'
+import { firma, link } from '../lib/site'
+const werte = [
+  [ShieldCheck, 'Zuverlässig'], [Timer, 'Schnell'], [Sparkles, 'Sauber'],
+  [Euro, 'Faire Preise'], [CalendarCheck, 'Flexible Termine'], [UserRoundCheck, 'Professioneller Service'],
+] as const
+---
+<section class="eching" id="eching">
+  <div class="wrap">
+    <div class="eching-text">
+      <h2>Handwerker in Eching gesucht?</h2>
+      <p>Dari Handwerker erledigt in 85386 Eching und Umgebung, was an Haus und Grundstück liegen bleibt: Reinigung, Gartenpflege, Winterdienst, kleine Reparaturen, Böden, Entrümpelung und Türöffnung. Sie haben eine Nummer für alles, vom Einfamilienhaus bis zur Wohnanlage.</p>
+      <a class="textlink" href={link('hausmeisterservice-eching/')}>Hausmeisterservice in Eching und seinen Ortsteilen</a>
+      <ul class="werte">{werte.map(([Icon, text]) => <li><Icon aria-hidden="true" />{text}</li>)}</ul>
+    </div>
+    <aside class="notfall">
+      <KeyRound class="schluessel" aria-hidden="true" />
+      <h2><b>24h</b> Schlüssel- &amp; Türöffnungsservice</h2>
+      <p class="slogan">Ausgesperrt? Tür zugefallen?</p>
+      <p>Wir helfen schnell und zuverlässig bei Türöffnungen sowie beim Wechsel von Schlössern und Zylindern.</p>
+      <a class="btn" href={`tel:${firma.tel}`}><Phone class="icon" aria-hidden="true" />{firma.telefon}</a>
+      <a class="mehr" href={link('leistungen/schluesseldienst/')}>Was Sie am Telefon sagen sollten</a>
+    </aside>
+  </div>
+</section>

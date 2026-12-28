@@ -1,0 +1,62 @@
+---
+import Unterseite from '../layouts/Unterseite.astro'
+import type { Frage } from '../lib/inhalte'
+import { quelle } from '../lib/regeln'
+import { link } from '../lib/site'
+const fragen: Frage[] = [
+  ['Woher weiß ich, ob die Stadt meinen Gehweg räumt?', 'Die Straßenreinigungssatzung listet alle Straßen auf, die der städtische Winterdienst betreut. Steht Ihre Straße nicht darin oder in Reinigungsklasse F, sind Sie als Anlieger selbst zuständig.'],
+  ['Können Mieter zum Schneeräumen verpflichtet werden?', 'Nur mit einer klaren Vereinbarung im Mietvertrag, in einem unterschriebenen Zusatz oder in einer Hausordnung, die Teil des Vertrags ist. Ein Räumplan im Treppenhaus genügt laut Stadt nicht.'],
+  ['Brauchen Sie einen Parkplatz vor dem Haus?', 'Für Räumungen und Transporte hilft er sehr. In engen Straßen lohnt sich ein Halteverbot auf Zeit, das rechtzeitig beantragt werden muss. Wir besprechen vorher, ob es in Ihrer Straße nötig ist.'],
+  ['Wie weit ins Umland fahren Sie?', 'Unser Einsatzgebiet umfasst den Norden zwischen Dachau, Eching und Freising. Für andere Orte rund um München schicken Sie bitte die Postleitzahl und eine kurze Beschreibung.'],
+]
+---
+<Unterseite
+  titel="Handwerker München und Umgebung | Dari Handwerker"
+  beschreibung="Handwerker und Hausmeisterservice in München: Keller räumen, Wohnung reparieren, Gehweg räumen. Wo die Stadt den Winterdienst macht und wo Sie dran sind."
+  oben={['Einsatzgebiet', 'einsatzgebiet/']} name="München und Umgebung" bild="regale" alt="Raumhohe Holzregale, eingepasst in eine schmale Kammer"
+  nachricht="Hallo Dari Handwerker, ich brauche Hilfe in München, Stadtteil:"
+  dienst={{ name: 'Handwerker- und Hausmeisterservice in München', ort: 'München' }} {fragen} fragenTitel="Münchner Fragen"
+  quellen={[quelle.muenchenWinter, quelle.muenchenBaum]}
+  h1="Handwerker in München und Umgebung"
+  kurz="Dari Handwerker kommt in München für Wohnung, Keller und Hausgemeinschaft: räumen, tragen, reparieren, reinigen. Außerhalb des Mittleren Rings übernehmen wir auf Anfrage auch den Winterdienst auf Ihrem Gehweg."
+>
+  <section class="teil">
+    <div class="wrap">
+      <h2>Drinnen oder draußen? Der Mittlere Ring entscheidet</h2>
+      <div class="rollen"><table class="tafel">
+        <thead><tr><th>Frage</th><th>Innerhalb des Rings und Kern von Pasing</th><th>Übriges Stadtgebiet</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wer räumt den Gehweg?</th><td data-kopf="Innen">Der städtische Winterdienst</td><td data-kopf="Außen">Der Grundstückseigentümer</td></tr>
+          <tr><th scope="row">Bis wann?</th><td data-kopf="Innen">Darum müssen Sie sich nicht kümmern</td><td data-kopf="Außen">Werktags 7 Uhr, sonntags 8 Uhr, danach nach Bedarf bis 20 Uhr</td></tr>
+          <tr><th scope="row">Was kostet es?</th><td data-kopf="Innen">Straßenreinigungsgebühr an die Stadt</td><td data-kopf="Außen">Eigene Arbeit oder beauftragter Dienst</td></tr>
+          <tr><th scope="row">Wer entfernt das Laub?</th><td data-kopf="Innen">Die Stadt auf öffentlichen Flächen</td><td data-kopf="Außen">Der Eigentümer</td></tr>
+        </tbody>
+      </table></div>
+      <p>Die Grenze ist nur ungefähr der Ring. Verbindlich ist die Straßenliste der Stadt. Wege auf dem eigenen Grundstück, etwa zur Haustür oder zu den Tonnen, bleiben überall Ihre Sache.</p>
+    </div>
+  </section>
+  <section class="teil dunkel">
+    <div class="wrap spalten">
+      <h2>Stadtwohnung: Der Weg nach unten ist die halbe Arbeit</h2>
+      <div>
+        <p>Ein Kellerabteil im Altbau hat oft enge Treppen, wenig Licht und keinen Halteplatz vor der Tür. Damit das Angebot stimmt, schicken Sie uns:</p>
+        <ul class="striche">
+          <li>ein Video vom Abteil bis zur Straße</li>
+          <li>Stockwerk und Maße des Aufzugs, falls es einen gibt</li>
+          <li>Zeiten, in denen im Hof oder Treppenhaus Ruhe gelten soll</li>
+          <li>das größte Teil, das hinaus oder hinein muss</li>
+        </ul>
+        <p>Weiter geht es bei <a href={link('leistungen/entruempelung-transport/')}>Entrümpelung und Transport</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Garten in München: seit 2026 gelten 60 cm</h2>
+      <div>
+        <p>Mit der neuen Baumschutzverordnung sind Laub-, Nadel- und Obstbäume bereits ab 60 cm Stammumfang geschützt, sogar Kletterpflanzen an der Hauswand können darunterfallen. Regelmäßig geschnittene Hecken an der Grundstücksgrenze sind ausgenommen.</p>
+        <p>Vor einer Fällung prüft die Baumschutzbehörde meist vor Ort, und der Bezirksausschuss gibt eine Stellungnahme ab. Rechnen Sie diese Zeit ein.</p>
+      </div>
+    </div>
+  </section>
+</Unterseite>

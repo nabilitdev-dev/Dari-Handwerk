@@ -1,6 +1,7 @@
 ---
-import Layout from '../components/Layout.astro'
+import Layout from '../layouts/Layout.astro'
+import { link } from '../lib/site'
 ---
-<Layout title="Seite nicht gefunden | Dari Handwerk" description="Die gewünschte Seite wurde nicht gefunden." legal>
- <section class="section wrap legal"><div class="kicker">Fehler 404</div><h1>Diese Seite fehlt.</h1><p>Auf der Startseite finden Sie alle Leistungen und Kontaktwege.</p><br/><a href="/" class="btn primary">Zur Startseite</a></section>
+<Layout titel="Seite nicht gefunden | Dari Handwerker" beschreibung="Diese Seite gibt es nicht." noindex>
+  <article class="wrap text"><h1>Diese Seite gibt es nicht</h1><p>Vielleicht ist der Link veraltet. Alle Leistungen und Kontaktwege finden Sie auf der Startseite.</p><a class="btn" href={link()}>Zur Startseite</a></article>
 </Layout>

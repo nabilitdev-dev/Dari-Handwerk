@@ -1,0 +1,58 @@
+---
+import Unterseite from '../layouts/Unterseite.astro'
+import type { Frage } from '../lib/inhalte'
+import { quelle } from '../lib/regeln'
+import { link } from '../lib/site'
+const fragen: Frage[] = [
+  ['Wer muss in Eching Schnee räumen?', 'Die Eigentümer der Grundstücke an der Straße, auch bei Grundstücken in zweiter Reihe. Werktags beginnt die Pflicht um 7 Uhr, an Sonn- und Feiertagen um 8 Uhr. Bis 20 Uhr muss so oft geräumt und gestreut werden, wie es nötig ist. Wer das versäumt, riskiert laut Verordnung bis zu 1.000 Euro Geldbuße.'],
+  ['Brauche ich in Eching eine Genehmigung, um einen Baum zu fällen?', 'Ja, wenn der Stamm in einem Meter Höhe mindestens 70 cm Umfang hat und der Baum nicht zu den Ausnahmen gehört. Nadelbäume außer der Kiefer und die meisten Obstbäume sind ausgenommen, Walnuss dagegen nicht. Den Antrag nimmt das Sachgebiet Umwelt der Gemeinde an.'],
+  ['Sind Schottergärten in Eching erlaubt?', 'Grundsätzlich nicht mehr. Die Verordnung vom Oktober 2025 verlangt, private Gärten zu begrünen oder ökologisch zu gestalten. Schotterflächen zählen ausdrücklich nicht dazu.'],
+  ['Übernehmen Sie die Betreuung für eine ganze Wohnanlage?', 'Ja, auf Wunsch mit festem Rhythmus. Für ein Angebot brauchen wir die Zahl der Eingänge, die Außenflächen und eine Liste der Aufgaben, die bisher jemand anderes erledigt hat.'],
+]
+---
+<Unterseite
+  titel="Hausmeisterservice Eching (85386) | Dari Handwerker"
+  beschreibung="Hausmeister für Eching, Dietersheim, Günzenhausen, Ottenburg und Deutenhausen: Jahresplan für Haus und Garten, neue Regeln der Gemeinde, Angebot kostenlos."
+  oben={['Einsatzgebiet', 'einsatzgebiet/']} name="Eching" bild="hecke" alt="Frisch geschnittene, lange Hecke entlang einer Straße"
+  nachricht="Hallo Dari Handwerker, ich wohne in Eching und brauche Hilfe bei:"
+  dienst={{ name: 'Hausmeisterservice in Eching', ort: 'Eching' }} {fragen} fragenTitel="Was Echinger Eigentümer oft fragen"
+  quellen={[quelle.echingWinter, quelle.echingBaum]}
+  h1="Hausmeisterservice in Eching und allen Ortsteilen"
+  kurz="Dari Handwerker betreut in 85386 Eching (Landkreis Freising) Häuser, Wohnanlagen und Gewerbe. Sie geben ab, was regelmäßig anfällt, vom Rasen bis zum Schnee, und rufen für Reparaturen dieselbe Nummer an."
+>
+  <section class="teil">
+    <div class="wrap">
+      <h2>Ein Jahr rund um ein Haus in Eching</h2>
+      <p class="vorspann">Hausmeisterservice heißt: Jemand denkt an die Arbeiten, bevor sie dringend werden. So kann Ihr Jahr aussehen.</p>
+      <div class="jahr">
+        <div><h3>Frühjahr</h3><p>Splitt vom Gehweg kehren, Pflaster reinigen, Beete vorbereiten, Winterschäden an Tür, Tor und Zaun beheben.</p></div>
+        <div><h3>Sommer</h3><p>Rasen mähen, Hecke in Form halten, Mülltonnen auswaschen, Haus im Urlaub im Blick behalten.</p></div>
+        <div><h3>Herbst</h3><p>Laub zusammennehmen, Dachrinne leeren, Keller oder Garage ausräumen, Räumflächen für den Winter festlegen.</p></div>
+        <div><h3>Winter</h3><p>Gehweg und Zufahrt räumen und streuen. Von Oktober bis Februar ist außerdem Zeit für Baumfällungen und starke Rückschnitte.</p></div>
+      </div>
+      <p>Einzelheiten stehen bei <a href={link('leistungen/reinigung/')}>Reinigung</a>, <a href={link('leistungen/gartenpflege/')}>Gartenpflege</a>, <a href={link('leistungen/winterdienst/')}>Winterdienst</a> und <a href={link('leistungen/reparaturen-boden/')}>Reparaturen</a>. Für einen einzelnen Auftrag finden Sie alles auf der Seite <a href={link()}>Handwerker Eching</a>.</p>
+    </div>
+  </section>
+  <section class="teil nebel">
+    <div class="wrap spalten">
+      <h2>Vom Ortskern bis zum Hügelrand</h2>
+      <dl class="punkte">
+        <div><dt>Eching</dt><dd>Wohnhäuser, Mehrfamilienhäuser und Läden im Hauptort. Hier lassen sich mehrere kleine Aufträge gut verbinden.</dd></div>
+        <div><dt>Eching-Ost</dt><dd>Gewerbegebiet: Glasflächen, Grundreinigung, Parkplätze und Zugänge im Winter.</dd></div>
+        <div><dt>Dietersheim</dt><dd>Das Kirchdorf im Südosten, nahe der Isar. Garten, Hecke und Hofflächen stehen hier oben auf der Liste.</dd></div>
+        <div><dt>Günzenhausen, Ottenburg, Deutenhausen</dt><dd>Hier beginnt das Hügelland. Bei Zufahrten mit Gefälle zählt im Winter jede Stunde.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="teil dunkel">
+    <div class="wrap spalten">
+      <h2>Zwei neue Verordnungen seit Herbst 2025</h2>
+      <div>
+        <h3>Gehwege: 1 Meter auch ohne Bürgersteig</h3>
+        <p>Die Straßenreinigungs- und Sicherungsverordnung vom 29. Oktober 2025 verlangt an Straßen ohne Gehweg einen sicheren Streifen von 1,0 m Breite. Gestreut wird mit Sand oder anderen geeigneten Mitteln, nicht mit ätzenden Stoffen. Hydranten, Rinnen und Einläufe bleiben frei.</p>
+        <h3>Bäume: Schutz ab 70 cm Umfang</h3>
+        <p>Die Baumschutzverordnung vom 28. Oktober 2025 schützt Bäume im bebauten Ort und in Gebieten mit Bebauungsplan. Fachgerechter Schnitt, der den Baum erhält, braucht keine Genehmigung. Gefällt werden darf bis auf wenige Ausnahmen nur von Oktober bis Februar.</p>
+      </div>
+    </div>
+  </section>
+</Unterseite>

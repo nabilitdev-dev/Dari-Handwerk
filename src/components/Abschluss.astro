@@ -1,0 +1,22 @@
+---
+import Phone from '@lucide/astro/icons/phone'
+import WhatsAppIcon from './WhatsAppIcon.astro'
+import { firma, whatsapp } from '../lib/site'
+interface Props { nachricht?: string }
+const { nachricht } = Astro.props
+---
+<section class="abschluss">
+  <svg class="schwung" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#9ac008" d="M760 420C940 210 1160 96 1440 70V128C1190 150 1010 250 880 420Z" />
+    <path fill="#609706" d="M930 420C1050 270 1220 186 1440 164V196C1250 218 1110 296 1010 420Z" />
+  </svg>
+  <div class="wrap">
+    <h2>Kontaktieren Sie uns!</h2>
+    <p>Gerne erstellen wir Ihnen ein kostenloses Angebot.</p>
+    <a class="nummer" href={`tel:${firma.tel}`}>{firma.telefon}</a>
+    <div class="knoepfe" data-cta>
+      <a class="btn" href={whatsapp(nachricht)} rel="noopener"><WhatsAppIcon />Angebot per WhatsApp</a>
+      <a class="btn rand" href={`tel:${firma.tel}`}><Phone class="icon" aria-hidden="true" />Anrufen</a>
+    </div>
+  </div>
+</section>

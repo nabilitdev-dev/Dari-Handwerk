@@ -1,0 +1,44 @@
+---
+import Unterseite from '../../layouts/Unterseite.astro'
+import type { Frage } from '../../lib/inhalte'
+import { firma } from '../../lib/site'
+const fragen: Frage[] = [
+  ['Was kostet eine Türöffnung in Eching?', 'Das hängt davon ab, ob die Tür nur zugefallen oder abgeschlossen ist, und von Uhrzeit und Anfahrt. Lassen Sie sich den Preis am Telefon nennen, bevor jemand losfährt. Das gilt bei jedem Schlüsseldienst.'],
+  ['Geht meine Tür beim Öffnen kaputt?', 'Eine nur zugefallene Tür lässt sich oft ohne Schaden öffnen. Ist sie abgeschlossen, muss manchmal der Zylinder ersetzt werden. Beschreiben Sie das Schloss am Telefon oder schicken Sie ein Foto.'],
+  ['Muss ich nachweisen, dass ich dort wohne?', 'Ja, rechnen Sie damit. Ein Ausweis mit Adresse genügt. Liegt er in der Wohnung, zeigen Sie ihn direkt nach dem Öffnen.'],
+  ['Wann sollte ich den Zylinder tauschen?', 'Wenn ein Schlüssel verloren oder gestohlen wurde, nach dem Einzug und wenn das Schloss hakt. Messen Sie vorher nichts aus, ein Foto von der Türkante reicht für den Anfang.'],
+]
+---
+<Unterseite
+  titel="Schlüsseldienst Eching 24h: Türöffnung | Dari Handwerker"
+  beschreibung="Ausgesperrt in Eching? Türöffnung und Schlosswechsel, 24 Stunden erreichbar unter 0163 8069288. Diese drei Angaben helfen am Telefon."
+  oben={['Leistungen', 'leistungen/']} name="Schlüsseldienst" bild="tuer" alt="Schlüsselbund im Schloss einer Haustür mit Metallklinke"
+  nachricht="Hallo Dari Handwerker, es geht um ein Schloss oder einen Zylinder. Foto folgt." anrufZuerst
+  dienst={{ name: 'Türöffnung und Schlüsseldienst', tagUndNacht: true }} {fragen} fragenTitel="Fragen zum Schlüsseldienst"
+  h1="Schlüsseldienst in Eching, 24 Stunden erreichbar"
+  kurz="Die Tür ist zugefallen oder der Schlüssel weg? Rufen Sie 0163 8069288 an. Dari Handwerker öffnet Türen in Eching und Umgebung und wechselt Schlösser und Zylinder, Tag und Nacht."
+>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Diese drei Angaben helfen am Telefon</h2>
+      <ol class="folge">
+        <li><h3>Wo sind Sie?</h3><p>Adresse, Ortsteil, Stockwerk und der Name am Klingelschild.</p></li>
+        <li><h3>Zugefallen oder abgeschlossen?</h3><p>Das macht beim Aufwand den größten Unterschied.</p></li>
+        <li><h3>Neues Schloss nötig?</h3><p>Falls der Schlüssel verloren ist, sagen Sie es gleich. Dann kann der Zylinder mitgebracht werden.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="teil nebel">
+    <div class="wrap spalten">
+      <h2>Vor dem Anruf kurz prüfen</h2>
+      <div>
+        <ul class="striche">
+          <li>Hat jemand einen Zweitschlüssel, etwa Nachbarn, Familie oder die Hausverwaltung?</li>
+          <li>Ist die Terrassentür oder ein Fenster offen? Klettern Sie nicht, das ist den Sturz nicht wert.</li>
+          <li>Kocht etwas, brennt eine Kerze oder ist ein Kind allein in der Wohnung? Dann zuerst die <a href="tel:112">112</a> wählen.</li>
+        </ul>
+        <a class="btn" href={`tel:${firma.tel}`}>{firma.telefon} anrufen</a>
+      </div>
+    </div>
+  </section>
+</Unterseite>

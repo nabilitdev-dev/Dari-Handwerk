@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets'
+import ArrowRight from '@lucide/astro/icons/arrow-right'
+import { bild, dienste } from '../lib/inhalte'
+import { link } from '../lib/site'
+interface Props { ohne?: string }
+const { ohne } = Astro.props
+---
+<ul class="kacheln">
+  {dienste.filter((d) => d.pfad !== ohne).map((d) => (
+    <li>
+      <Image src={bild(d.bild)} alt="" widths={[360, 560, 760]} sizes="(max-width: 560px) 92vw, (max-width: 960px) 46vw, 390px" quality={74} />
+      <h3><a href={link(d.pfad)}>{d.titel}</a></h3>
+      <p>{d.kurz}</p>
+      <ArrowRight class="pfeil" aria-hidden="true" />
+    </li>
+  ))}
+</ul>

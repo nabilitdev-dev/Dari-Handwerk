@@ -1,0 +1,8 @@
+---
+import { gruen, weiss } from '../lib/logo'
+const { id } = Astro.props
+---
+<svg class="logo" viewBox="14 10 1356 400" role="img" aria-label="Dari Handwerker" fill-rule="evenodd">
+  <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ac008" /><stop offset="1" stop-color="#689e02" /></linearGradient></defs>
+  <path d={gruen} fill={`url(#${id})`} /><path d={weiss} fill="#fcfdfc" />
+</svg>

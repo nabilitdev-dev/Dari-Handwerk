@@ -1,19 +1,22 @@
 ---
-import Layout from '../components/Layout.astro'
-import {contacts} from '../lib/contact'
+import Layout from '../layouts/Layout.astro'
+import { fehlend, firma } from '../lib/site'
 ---
-<Layout title="Datenschutz | Dari Handwerk" description="Informationen zur Verarbeitung von Kontaktdaten in der privaten Vorschau von Dari Handwerk." legal>
- <article class="wrap section legal">
- <h1>Datenschutz</h1>
- <p class="pending">Hinweise zur privaten Vorschau. Bitte verwenden Sie nur Testdaten. Vor dem öffentlichen Start sind die Angaben zum Verantwortlichen, den Dienstleistern, Rechtsgrundlagen, Speicherfristen und Betroffenenrechten zu vervollständigen und zu prüfen.</p>
- <h2>Vorschau und Kontakt</h2>
- <p>Die Vorschau wird über ChatGPT Sites mit Cloudflare bereitgestellt. Beim Seitenaufruf verarbeiten die beteiligten Dienste technische Verbindungsdaten. Schriften und Bilder werden von der Website selbst geladen.</p>
- <p>Im Testmodus gelangen die von Ihnen eingegebenen Angaben und ausgewählten Fotos zur Prüfung an den Server. Dieser versendet keine E-Mail an den Betrieb und legt die Anfrage nicht in einer Datenbank ab. Für den Schutz vor massenhaften Anfragen wird kurzzeitig ein abgeleiteter Kennwert mit einem Zähler gespeichert.</p>
- <h2>Telefon und WhatsApp</h2>
- <p>Die Links für Anrufe und WhatsApp führen zu den echten Kontaktdaten des Betriebs. Wenn Sie WhatsApp öffnen, wechseln Sie zu einem externen Dienst. Dort gelten die <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="noreferrer">Datenschutzhinweise von WhatsApp</a>. Die Nachricht können Sie dort vor dem Senden ändern.</p>
- <h2>Geplanter Betrieb</h2>
- <p>Für den öffentlichen Betrieb ist der Versand Ihrer Anfrage einschließlich freiwilliger Fotos per Resend an Dari Handwerk vorgesehen. Gezählt werden sollen Telefon- und WhatsApp-Klicks sowie vom Versanddienst angenommene Anfragen, getrennt nach Leistung. Im Testmodus sind diese Zähler deaktiviert.</p>
- <h2>Fragen zu Ihren Angaben</h2>
- <p>Sie erreichen Dari Handwerk unter <a href={'mailto:'+contacts.email}>{contacts.email}</a>.</p>
- </article>
+<Layout titel="Datenschutz | Dari Handwerker" beschreibung="Datenschutzhinweise von Dari Handwerker." noindex>
+  <article class="wrap text">
+    <h1>Datenschutz</h1>
+    {fehlend.length > 0 && <p class="offen">Entwurf. Vor dem Livegang ergänzen und rechtlich prüfen lassen.</p>}
+    <h2>Verantwortlich</h2>
+    <p>{firma.inhaber || '[Inhaber]'}, {firma.name}<br />{firma.strasse || '[Straße, Hausnummer]'}, {firma.plzOrt || '[PLZ Ort]'}<br /><a href={`mailto:${firma.email}`}>{firma.email}</a></p>
+    <h2>Aufruf der Website</h2>
+    <p>Beim Aufruf verarbeitet unser Hosting-Anbieter technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browsertyp, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <p>Hosting: {firma.hoster || '[Hosting-Anbieter mit Anschrift]'}</p>
+    <h2>Keine Cookies, keine Analyse</h2>
+    <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Werbedienste. Schriften und Bilder liegen auf dem eigenen Server.</p>
+    <h2>Anruf, E-Mail und WhatsApp</h2>
+    <p>Wenn Sie uns kontaktieren, verarbeiten wir Ihre Angaben, um die Anfrage zu beantworten und ein Angebot zu erstellen (Art. 6 Abs. 1 lit. b DSGVO). Wir löschen sie, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungsfristen gelten.</p>
+    <p>WhatsApp ist ein Dienst der WhatsApp Ireland Limited. Erst wenn Sie einen WhatsApp-Link öffnen, werden Daten dorthin übertragen, möglicherweise auch in Länder außerhalb der EU. Es gelten die <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="noopener">Datenschutzhinweise von WhatsApp</a>. Telefon und E-Mail stehen Ihnen als Alternative offen.</p>
+    <h2>Ihre Rechte</h2>
+    <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Beschweren können Sie sich beim Bayerischen Landesamt für Datenschutzaufsicht in Ansbach.</p>
+  </article>
 </Layout>

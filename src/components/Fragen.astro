@@ -1,0 +1,11 @@
+---
+import type { Frage } from '../lib/inhalte'
+interface Props { fragen: Frage[]; titel?: string }
+const { fragen, titel = 'Häufige Fragen' } = Astro.props
+---
+<section class="fragen" id="fragen">
+  <div class="wrap">
+    <h2>{titel}</h2>
+    <div>{fragen.map(([f, a], i) => <details open={i === 0}><summary><h3>{f}</h3></summary><p>{a}</p></details>)}</div>
+  </div>
+</section>

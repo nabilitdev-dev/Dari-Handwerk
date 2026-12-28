@@ -1,0 +1,58 @@
+---
+import Unterseite from '../layouts/Unterseite.astro'
+import type { Frage } from '../lib/inhalte'
+import { quelle } from '../lib/regeln'
+import { link } from '../lib/site'
+const fragen: Frage[] = [
+  ['Was passiert nach einer genehmigten Fällung in Neufahrn?', 'Sie pflanzen nach: in der Regel einen Laubbaum mit 18 bis 20 cm Stammumfang. Fehlt auf dem Grundstück der Platz, verlangt die Gemeinde 500 Euro je Baum als Ausgleich.'],
+  ['Kommen Sie auch nach Fürholzen oder Hetzenhausen?', 'Ja, alle acht Gemeindeteile von Neufahrn gehören dazu. Schreiben Sie den Ortsteil gleich mit in die Nachricht, dann planen wir die Anfahrt richtig.'],
+  ['Räumen Sie auch Scheunen und Nebengebäude?', 'Ja. Schicken Sie ein Video vom Inneren und ein Foto der Zufahrt. Wichtig sind Torbreite, Bodenbelag und ob ein Fahrzeug direkt heranfahren kann.'],
+]
+---
+<Unterseite
+  titel="Handwerker Neufahrn bei Freising | Dari Handwerker"
+  beschreibung="Handwerker in Neufahrn (85375), Mintraching, Massenhausen und Giggenhausen: Hof und Nebengebäude räumen, Garten pflegen, Reparaturen. Angebot kostenlos."
+  oben={['Einsatzgebiet', 'einsatzgebiet/']} name="Neufahrn" bild="holz" alt="Langer Holzunterstand mit gestapeltem Brennholz am Rand eines Gartens"
+  nachricht="Hallo Dari Handwerker, ich habe einen Auftrag in Neufahrn, Ortsteil:"
+  dienst={{ name: 'Handwerkerservice in Neufahrn', ort: 'Neufahrn' }} {fragen} fragenTitel="Aus Neufahrn gefragt"
+  quellen={[quelle.neufahrnBaum]}
+  h1="Handwerker in Neufahrn für Haus, Hof und Nebengebäude"
+  kurz="In 85375 Neufahrn bei Freising räumt Dari Handwerker Höfe, Keller und Schuppen, bringt Gärten in Ordnung und erledigt Reparaturen. Im Hauptort genauso wie in Mintraching, Massenhausen oder Giggenhausen."
+>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Ein Hof, eine Reihenfolge</h2>
+      <div>
+        <p>Wer ein älteres Anwesen übernimmt oder verkaufen will, steht vor allem gleichzeitig. Mit dieser Abfolge wird nichts doppelt gemacht:</p>
+        <ol class="folge">
+          <li><h3>Zufahrt freischneiden</h3><p>Erst wenn Äste und Hecken zurückgenommen sind, kommt ein Transporter an Schuppen und Keller heran.</p></li>
+          <li><h3>Räumen</h3><p>Nebengebäude zuerst, Wohnhaus danach. So entsteht Platz zum Sortieren. Mehr dazu unter <a href={link('leistungen/entruempelung-transport/')}>Entrümpelung</a>.</p></li>
+          <li><h3>Reinigen</h3><p>Dachrinne, Hofpflaster und Fenster, solange nichts mehr im Weg steht.</p></li>
+          <li><h3>Reparieren</h3><p>Türen, Böden und Beschläge zum Schluss, damit beim Tragen nichts wieder beschädigt wird.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="teil nebel">
+    <div class="wrap spalten">
+      <h2>Vorsicht unter der Baumkrone</h2>
+      <div>
+        <p class="vorspann">Neufahrn schützt Bäume ab 60 cm Stammumfang. Die Verordnung meint damit nicht nur den Stamm, sondern auch den Boden unter der Krone.</p>
+        <p>Das betrifft Arbeiten, bei denen kaum jemand an den Baum denkt. Unter einer geschützten Krone sind ohne Genehmigung tabu, wenn sie dem Baum schaden:</p>
+        <ul class="striche">
+          <li>schwere Fahrzeuge oder schweres Material abstellen</li>
+          <li>den Boden aufgraben oder aufschütten</li>
+          <li>die Fläche wasserdicht befestigen</li>
+          <li>Streusalz verwenden</li>
+        </ul>
+        <p>Deshalb klären wir vor einer Räumung, wo der Transporter stehen kann. Der fachgerechte Gehölzschnitt bleibt erlaubt.</p>
+      </div>
+    </div>
+  </section>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Acht Gemeindeteile auf der Karte</h2>
+      <p class="gross-text">Neufahrn, Mintraching, Massenhausen, Giggenhausen, Fürholzen, Hetzenhausen, Schaidenhausen und Moosmühle.</p>
+    </div>
+  </section>
+</Unterseite>

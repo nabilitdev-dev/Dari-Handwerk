@@ -1,13 +1,32 @@
 ---
-import Layout from '../components/Layout.astro'
+import Layout from '../layouts/Layout.astro'
 import Hero from '../components/Hero.astro'
-import Services from '../components/Services.astro'
-import Projects from '../components/Projects.astro'
-import Process from '../components/Process.astro'
-import About from '../components/About.astro'
-import Faq from '../components/Faq.astro'
-import Contact from '../components/Contact.astro'
+import Notfall from '../components/Notfall.astro'
+import Leistungen from '../components/Leistungen.astro'
+import Referenzen from '../components/Referenzen.astro'
+import Ablauf from '../components/Ablauf.astro'
+import Gebiet from '../components/Gebiet.astro'
+import Fragen from '../components/Fragen.astro'
+import Abschluss from '../components/Abschluss.astro'
+import { dienste, fragen } from '../lib/inhalte'
+import { absolut, betrieb, faq, website } from '../lib/schema'
+
+const titel = 'Handwerker Eching | Dari Handwerker: Alles rund ums Haus'
+const beschreibung = 'Handwerker in Eching (85386) für Reparaturen, Reinigung, Garten, Winterdienst, Entrümpelung und 24h Türöffnung. Eine Nummer für alles, Angebot kostenlos.'
+const url = absolut()
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      ...betrieb,
+      description: beschreibung,
+      makesOffer: dienste.map((d) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `${absolut(d.pfad)}#leistung`, name: d.titel, description: d.kurz, url: absolut(d.pfad) } })),
+    },
+    website,
+    faq(fragen, url),
+  ],
+}
 ---
-<Layout title="Dari Handwerk | Handwerker in Eching und Umgebung" description="Renovierung, Garten, Außenanlagen, Reinigung, Montage und Umzüge in Eching und Umgebung. Schildern Sie Ihr Vorhaben per Formular, Telefon oder WhatsApp.">
- <Hero/><Services/><Projects/><Process/><About/><Faq/><Contact/>
+<Layout {titel} {beschreibung} {schema}>
+  <Hero /><Notfall /><Leistungen /><Referenzen /><Ablauf /><Gebiet /><Fragen {fragen} titel="Häufige Fragen an Ihren Handwerker in Eching" /><Abschluss />
 </Layout>

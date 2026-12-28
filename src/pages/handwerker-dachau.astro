@@ -1,0 +1,55 @@
+---
+import Unterseite from '../layouts/Unterseite.astro'
+import type { Frage } from '../lib/inhalte'
+import { quelle } from '../lib/regeln'
+import { link } from '../lib/site'
+const fragen: Frage[] = [
+  ['Wer haftet in Dachau, wenn jemand auf dem ungeräumten Weg stürzt?', 'Die Stadt schreibt klar: der jeweilige Anlieger. Deshalb rät sie, bei Urlaub, Krankheit, Alter oder Beruf rechtzeitig für zuverlässigen Ersatz zu sorgen.'],
+  ['Kann ich nur für zwei Wochen Urlaub eine Vertretung buchen?', 'Fragen Sie den Zeitraum an, am besten einige Wochen vorher. Wir brauchen Reisedaten, einen Kontakt für Notfälle und eine kurze Runde vor Ort, bei der Sie alles zeigen.'],
+  ['Muss ich für eine alte Thujahecke zur Stadt?', 'Wegen der Baumschutzverordnung in der Regel nicht, denn Thujen sind davon ausgenommen. Die Brutzeit gilt trotzdem: Zwischen 1. März und 30. September darf eine Hecke nicht beseitigt werden.'],
+]
+---
+<Unterseite
+  titel="Handwerker Dachau: Hecke, Haus, Urlaub | Dari Handwerker"
+  beschreibung="Handwerker in Dachau (85221) für Heckenentfernung, Reparaturen und Vertretung im Urlaub. Mit Hinweisen zu Altstadt, Baumschutz und Räumpflicht."
+  oben={['Einsatzgebiet', 'einsatzgebiet/']} name="Dachau" bild="dachgeschoss" alt="Ausgebautes Dachgeschoss mit hellem Boden und alten Holzbalken"
+  nachricht="Hallo Dari Handwerker, ich melde mich aus Dachau wegen:"
+  dienst={{ name: 'Handwerkerservice in Dachau', ort: 'Dachau' }} {fragen} fragenTitel="Dachau: Haftung, Urlaub, Hecke"
+  quellen={[quelle.dachauWinter, quelle.dachauBaum, quelle.naturschutz, ['Stadt Dachau: Tourismus-Seite zur historischen Altstadt', 'https://www.tourismus.dachau.de/historische-altstadt/']]}
+  h1="Handwerker in Dachau, auch wenn Sie nicht da sind"
+  kurz="Sie fahren weg oder schaffen es allein nicht mehr? Dari Handwerker springt in Dachau ein: für Gehweg und Garten, für Reparaturen im Haus und für Hecken, die endlich weg sollen. Von der Altstadt bis Dachau-Ost, Etzenhausen und Pellheim."
+>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Zettel für die Urlaubsvertretung</h2>
+      <div>
+        <p>Schreiben Sie vor der Abreise auf, was in Ihrer Abwesenheit passieren soll. Diese Vorlage können Sie übernehmen:</p>
+        <ul class="striche">
+          <li>Gehweg: Bei Schnee räumen, werktags von 7 bis 20 Uhr, sonntags ab 8 Uhr</li>
+          <li>Ohne Gehsteig: einen 1 m breiten Streifen vor dem Grundstück frei halten</li>
+          <li>Mülltonnen: Welche Tonne steht an welchem Tag draußen?</li>
+          <li>Garten: gießen, mähen, Sturmschäden melden</li>
+          <li>Haus: Briefkasten, Rollläden, einmal Wasser laufen lassen</li>
+          <li>Wer entscheidet, wenn etwas kaputtgeht?</li>
+        </ul>
+        <p>Salz gehört nicht auf den Einkaufszettel. Dachau erlaubt es nur bei besonderer Glätte, zum Beispiel auf Treppen oder bei Eisregen.</p>
+      </div>
+    </div>
+  </section>
+  <section class="teil nebel">
+    <div class="wrap">
+      <h2>Darf der Baum weg? Dachau ist großzügiger als die Nachbarn</h2>
+      <div class="jahr zwei">
+        <div><h3>Mit Genehmigung</h3><p>Bäume ab 100 cm Stammumfang in einem Meter Höhe. Mehrstämmige Bäume, wenn ein Stamm 80 cm erreicht. Und jede Ersatzpflanzung, egal wie dünn sie ist.</p></div>
+        <div><h3>Ohne Genehmigung nach dieser Verordnung</h3><p>Fichten, Tannen, Douglasien, Hemlocktannen, Scheinzypressen und Thujen. Bei einem Bauantrag gehört trotzdem eine Baumschutzerklärung dazu.</p></div>
+      </div>
+      <p>Nach dem Entfernen bleibt oft eine kahle Grenze. Überlegen Sie vorher, ob dort eine neue Hecke, ein Zaun oder Rasen hinkommt, dann fällt die Bodenarbeit nur einmal an. Alles zum Schnitt steht bei <a href={link('leistungen/gartenpflege/')}>Hecken und Bäume</a>.</p>
+    </div>
+  </section>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Arbeiten in der Altstadt</h2>
+      <p>Der Altstadtkern steht unter Ensembleschutz. Wer dort außen etwas verändert, etwa an Fassade, Fenstern oder Haustür, fragt vorher bei der Stadt nach. Innen geht es meist einfacher: Böden, Regale und klemmende Türen sind typische <a href={link('leistungen/reparaturen-boden/')}>kleine Reparaturen</a>.</p>
+    </div>
+  </section>
+</Unterseite>

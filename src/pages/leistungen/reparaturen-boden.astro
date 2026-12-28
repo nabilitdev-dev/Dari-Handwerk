@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets'
+import Unterseite from '../../layouts/Unterseite.astro'
+import { bild, vergleich, type Frage } from '../../lib/inhalte'
+const fragen: Frage[] = [
+  ['Kommt in Eching ein Handwerker auch für eine einzige Kleinigkeit?', 'Ja. Eine klemmende Tür oder ein loses Regal reicht aus. Günstiger wird es meist, wenn Sie alles sammeln, was in den letzten Monaten liegen geblieben ist, und es in einem Termin erledigen lassen.'],
+  ['Kann Laminat auf einen alten Boden verlegt werden?', 'Oft ja, wenn der Untergrund eben, trocken und fest ist. Teppich muss in der Regel raus. Messen Sie auch die Höhe unter den Türen, denn der neue Boden baut auf.'],
+  ['Machen Sie auch Elektro- und Gasarbeiten?', 'Arbeiten an Elektro- und Gasanlagen gehören in die Hand eines dafür eingetragenen Fachbetriebs. Wenn bei einer Reparatur so etwas auftaucht, sagen wir es Ihnen vor Beginn.'],
+]
+---
+<Unterseite
+  titel="Kleine Reparaturen & Bodenleger Eching | Dari Handwerker"
+  beschreibung="Handwerker für kleine Reparaturen in Eching: Türen, Beschläge, Regale. Dazu Laminat verlegen oder ausbessern. Liste schicken, Angebot kostenlos."
+  oben={['Leistungen', 'leistungen/']} name="Reparaturen und Böden" bild="regale" alt="Eingepasste Holzregale auf drei Seiten einer schmalen Vorratskammer"
+  nachricht="Hallo Dari Handwerker, ich habe eine Liste mit kleinen Reparaturen:"
+  dienst={{ name: 'Kleine Reparaturen und Laminatarbeiten' }} {fragen} fragenTitel="Fragen zu Reparaturen und Böden"
+  h1="Kleine Reparaturen und neue Böden in Eching"
+  kurz="Für die Tür, die klemmt, den Beschlag, der locker ist, und den Boden, der weg muss: Dari Handwerker übernimmt in Eching und Umgebung kleine Reparaturen und Laminatarbeiten. Ein einzelner Handgriff ist als Auftrag willkommen."
+>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Typische Punkte auf der Liste</h2>
+      <dl class="punkte">
+        <div><dt>Türen und Fenster</dt><dd>Tür schleift oder schließt nicht, Griff wackelt, Dichtung ist hart geworden.</dd></div>
+        <div><dt>Möbel und Regale</dt><dd>Regale anpassen und befestigen, Scharniere einstellen.</dd></div>
+        <div><dt>Wände</dt><dd>Bohrlöcher schließen, Vorhangstangen, Bilder und Spiegel aufhängen.</dd></div>
+        <div><dt>Boden</dt><dd>Laminat verlegen, einzelne Paneele tauschen, Sockelleisten setzen.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="teil dunkel">
+    <div class="wrap">
+      <h2>Aus der Praxis: Boden im Dachgeschoss</h2>
+      <p class="vorspann">{vergleich.text}</p>
+      <div class="paar">
+        <figure><Image src={bild(vergleich.vorher.bild)} alt={vergleich.vorher.alt} widths={[360, 620, 828]} sizes="(max-width: 960px) 50vw, 600px" quality={78} /><figcaption>Vorher</figcaption></figure>
+        <figure><Image src={bild(vergleich.nachher.bild)} alt={vergleich.nachher.alt} widths={[360, 620, 785]} sizes="(max-width: 960px) 50vw, 600px" quality={78} /><figcaption>Nachher</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Was wir für ein Bodenangebot brauchen</h2>
+      <ul class="striche">
+        <li>Länge und Breite jedes Raums, gern als Handskizze</li>
+        <li>Foto vom jetzigen Boden und von einer Türschwelle</li>
+        <li>Wunschmaterial, oder der Hinweis, dass Sie noch wählen</li>
+        <li>Schrägen, Heizrohre und Nischen, denn dort steckt die Arbeit</li>
+        <li>Ob Möbel und alter Belag vorher raus müssen</li>
+      </ul>
+    </div>
+  </section>
+</Unterseite>

@@ -1,0 +1,49 @@
+---
+import Unterseite from '../../layouts/Unterseite.astro'
+import type { Frage } from '../../lib/inhalte'
+import { quelle } from '../../lib/regeln'
+import { link } from '../../lib/site'
+const zeiten = [
+  ['Eching', 'hausmeisterservice-eching/', '7 bis 20 Uhr', '8 bis 20 Uhr'],
+  ['Garching', 'handwerker-garching/', '7 bis 20 Uhr', '8 bis 20 Uhr'],
+  ['Unterschleißheim', 'handwerker-unterschleissheim/', '6.30 bis 20 Uhr', '7.30 bis 18 Uhr'],
+  ['Dachau', 'handwerker-dachau/', '7 bis 20 Uhr', '8 bis 20 Uhr'],
+  ['München, wo Eigentümer räumen', 'handwerker-muenchen/', '7 bis 20 Uhr', '8 bis 20 Uhr'],
+]
+const fragen: Frage[] = [
+  ['Bin ich die Verantwortung los, wenn ich einen Winterdienst beauftrage?', 'Nicht vollständig. Sie geben die Arbeit ab, sollten aber regelmäßig prüfen, ob wirklich geräumt und gestreut wird. Halten Sie schriftlich fest, welche Flächen zu welchen Zeiten dazugehören.'],
+  ['Darf ich Salz streuen?', 'In den meisten Orten der Umgebung nur im Ausnahmefall, etwa auf Treppen oder starken Steigungen bei besonderer Glätte. Sand und Splitt sind die sichere Wahl. In München ist Streusalz auf Gehwegen verboten.'],
+  ['Wann sollte ich den Winterdienst in Eching anfragen?', 'Am besten im Herbst, bevor der erste Schnee fällt. Mitten im Winter hängt es davon ab, ob Ihre Adresse noch in eine Route passt. Fragen Sie kurz an, dann wissen Sie Bescheid.'],
+]
+---
+<Unterseite
+  titel="Winterdienst Eching: Räumen und Streuen | Dari Handwerker"
+  beschreibung="Winterdienst in Eching und Umgebung für Gehweg, Zufahrt und Eingang. Mit Tabelle der Räumzeiten für Eching, Garching, Unterschleißheim, Dachau und München."
+  oben={['Leistungen', 'leistungen/']} name="Winterdienst" bild="steine" alt="Gehweg aus grauen Platten und hellem Naturstein"
+  nachricht="Hallo Dari Handwerker, ich brauche Winterdienst für folgende Adresse:"
+  dienst={{ name: 'Winterdienst' }} {fragen} fragenTitel="Fragen zum Winterdienst"
+  quellen={[quelle.echingWinter, quelle.garchingWinter, quelle.ushWinter, quelle.dachauWinter, quelle.muenchenWinter]}
+  h1="Winterdienst in Eching und Umgebung"
+  kurz="In Eching müssen Gehwege werktags ab 7 Uhr und an Sonn- und Feiertagen ab 8 Uhr geräumt und gestreut sein, bei Bedarf mehrmals bis 20 Uhr. Dari Handwerker übernimmt das für Gehweg, Zufahrt und Hauseingang."
+>
+  <section class="teil">
+    <div class="wrap">
+      <h2>Wann muss geräumt sein? Die Zeiten im Vergleich</h2>
+      <div class="rollen"><table class="tafel">
+        <thead><tr><th>Ort</th><th>Werktags</th><th>Sonn- und Feiertage</th></tr></thead>
+        <tbody>{zeiten.map(([o, p, w, s]) => <tr><th scope="row"><a href={link(p)}>{o}</a></th><td class="gross" data-kopf="Werktags">{w}</td><td class="gross" data-kopf="Sonntags">{s}</td></tr>)}</tbody>
+      </table></div>
+      <p>Der Samstag ist ein Werktag. Für Neufahrn, Freising und Oberschleißheim fragen Sie die Zeiten bitte im Rathaus nach.</p>
+    </div>
+  </section>
+  <section class="teil dunkel">
+    <div class="wrap spalten">
+      <h2>So legen wir Ihre Flächen fest</h2>
+      <ol class="folge">
+        <li><h3>Plan oder Foto schicken</h3><p>Markieren Sie Gehweg, Zufahrt, Stellplätze und Eingänge. Bei Eckgrundstücken zählen meist beide Straßen.</p></li>
+        <li><h3>Ablageplatz bestimmen</h3><p>Geräumter Schnee braucht einen Platz, an dem er weder Fußgänger noch Einläufe und Hydranten behindert.</p></li>
+        <li><h3>Zeiten und Streugut festhalten</h3><p>Wir richten uns nach der Verordnung Ihres Ortes und vereinbaren, ob Splitt oder Sand gestreut wird.</p></li>
+      </ol>
+    </div>
+  </section>
+</Unterseite>

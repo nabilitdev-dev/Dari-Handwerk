@@ -1,0 +1,48 @@
+---
+import Unterseite from '../../layouts/Unterseite.astro'
+import type { Frage } from '../../lib/inhalte'
+import { link } from '../../lib/site'
+const hoefe: [string, string][] = [
+  ['Eching', 'https://www.eching.de/umwelt-klima/allgemein/entsorgung/'],
+  ['Neufahrn', 'https://www.neufahrn.de/umwelt-bauen/wertstoffhof-recycling/'],
+  ['Unterschleißheim', 'https://www.unterschleissheim.de/rathaus/klima-umwelt/abfallwirtschaft/wertstoffsammelstelle'],
+  ['Oberschleißheim', 'https://www.oberschleissheim.de/Was-kann-im-Wertstoffhof-abgegeben-werden.o93.html'],
+  ['Garching', 'https://www.garching.de/verwaltung-politik/verwaltung/was-erledige-ich-wo_/wertstoffhof'],
+]
+const fragen: Frage[] = [
+  ['Was kostet eine Entrümpelung in Eching?', 'Der Preis richtet sich nach Menge, Stockwerk, Laufweg und Art der Abfälle. Ein Video, das einmal durch alle Räume geht, reicht für eine erste Einschätzung. Bei ganzen Wohnungen sehen wir uns das vor Ort an.'],
+  ['Muss ich beim Ausräumen dabei sein?', 'Nein, wenn vorher klar ist, was bleibt und was weg kann. Markieren Sie Dinge, die bleiben sollen, oder stellen Sie sie in einen eigenen Raum.'],
+  ['Holen Sie Möbel bei IKEA in Eching ab?', 'Ja. Nennen Sie Abholort, Bestellnummer, Größe der Pakete und das Stockwerk am Ziel.'],
+]
+---
+<Unterseite
+  titel="Entrümpelung Eching: Keller bis Wohnung | Dari Handwerker"
+  beschreibung="Entrümpelung in Eching für Keller, Dachboden, Garage oder Wohnung. Dazu Transporte von Baumarkt und IKEA. Video schicken, kostenloses Angebot erhalten."
+  oben={['Leistungen', 'leistungen/']} name="Entrümpelung und Transport" bild="umzug" alt="Gestapelte Umzugskartons in einem leeren, hellen Raum"
+  nachricht="Hallo Dari Handwerker, es geht um eine Entrümpelung oder einen Transport."
+  dienst={{ name: 'Entrümpelung und Transport' }} {fragen} fragenTitel="Fragen zu Entrümpelung und Transport"
+  h1="Entrümpelung und Transport in Eching"
+  kurz="Dari Handwerker räumt in Eching und Umgebung Keller, Dachböden, Garagen und ganze Wohnungen. Für den Rückweg gilt dasselbe: Wir holen Material vom Baumarkt und Möbel von IKEA, wenn sie nicht in Ihr Auto passen."
+>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>So bereiten Sie eine Entrümpelung vor</h2>
+      <ol class="folge">
+        <li><h3>Wertvolles zuerst sichern</h3><p>Dokumente, Schmuck, Fotos und Schlüssel verstecken sich oft in Schubladen und Jackentaschen. Schauen Sie dort nach, bevor jemand trägt.</p></li>
+        <li><h3>Bleibt, weg oder unklar</h3><p>Drei Farben Klebeband genügen. Über alles mit „unklar“ sprechen wir vor dem Start.</p></li>
+        <li><h3>Problemstoffe nennen</h3><p>Farben, Lacke, Öl, Batterien und alte Elektrogeräte müssen getrennt entsorgt werden. Je früher wir davon wissen, desto besser.</p></li>
+        <li><h3>Weg frei machen</h3><p>Aufzug, Hoftor und ein Stellplatz nahe am Eingang sparen die meiste Zeit.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="teil nebel">
+    <div class="wrap spalten">
+      <h2>Transporte vom Baumarkt und von IKEA</h2>
+      <div>
+        <p>Arbeitsplatten, Gipskarton, Erde in Säcken, ein Sofa oder eine ganze Küche: Schicken Sie den Warenkorb als Bild, dann wissen wir Maße und Gewicht. Wenn am Ziel noch etwas montiert werden soll, passt das zu unseren <a href={link('leistungen/reparaturen-boden/')}>kleinen Reparaturen</a>.</p>
+        <h3>Wenn Sie selbst zum Wertstoffhof fahren</h3>
+        <p>Öffnungszeiten und erlaubte Mengen stehen auf den Seiten der Orte: {hoefe.map(([o, h], i) => <Fragment>{i > 0 && ', '}<a href={h} rel="noopener">{o}</a></Fragment>)}.</p>
+      </div>
+    </div>
+  </section>
+</Unterseite>

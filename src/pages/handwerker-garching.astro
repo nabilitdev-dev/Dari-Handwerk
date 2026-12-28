@@ -1,0 +1,59 @@
+---
+import Unterseite from '../layouts/Unterseite.astro'
+import type { Frage } from '../lib/inhalte'
+import { quelle } from '../lib/regeln'
+import { link } from '../lib/site'
+const fragen: Frage[] = [
+  ['Reicht es, in Garching um 7 Uhr mit dem Räumen anzufangen?', 'Nein. In ihrer Bürgerinformation schreibt die Stadt ausdrücklich, dass der Weg um 7 Uhr bereits begehbar sein muss. Wer erst dann zur Schaufel greift, ist zu spät. Sonntags und an Feiertagen verschiebt sich die Uhrzeit auf 8 Uhr.'],
+  ['Unser Büro liegt auf einem Eckgrundstück. Welche Seite zählt?', 'Beide. Die Reinigungsfläche umfasst den ganzen Teil der Straße, der das Eckgrundstück umschließt. Rechnen Sie das bei der Fläche für ein Angebot mit ein.'],
+  ['Können Sie außerhalb der Bürozeiten kommen?', 'Fragen Sie den gewünschten Zeitraum an, etwa früh am Morgen oder am Samstag. Für Schlüssel und Alarmanlage brauchen wir dann eine feste Ansprechperson.'],
+]
+---
+<Unterseite
+  titel="Handwerker Garching & Hochbrück | Dari Handwerker"
+  beschreibung="Handwerker und Hausmeister in Garching (85748) und Hochbrück: Büros, Hallen, Gehwege und Wohnungen. Was Anlieger das ganze Jahr über reinigen müssen."
+  oben={['Einsatzgebiet', 'einsatzgebiet/']} name="Garching" bild="einfahrt" alt="Gepflasterte Einfahrt vor einem modernen weißen Gebäude mit Garage"
+  nachricht="Hallo Dari Handwerker, wir suchen Unterstützung für ein Objekt in Garching:"
+  dienst={{ name: 'Handwerker- und Hausmeisterservice in Garching', ort: 'Garching' }} {fragen} fragenTitel="Garching: kurz geantwortet"
+  quellen={[quelle.garchingWinter, quelle.garchingInfo]}
+  h1="Handwerker in Garching für Betriebe und Bewohner"
+  kurz="Dari Handwerker hält in 85748 Garching Büros, Hallen und Wohnhäuser instand. In Hochbrück geht es meist um Glas, Parkplätze und Zugänge, im Ort und in Dirnismaning um Wohnung, Garten und Gehweg."
+>
+  <section class="teil">
+    <div class="wrap">
+      <h2>Der Gehweg macht zwölf Monate Arbeit</h2>
+      <p class="vorspann">In weiten Teilen von Garching ist die Straßenreinigung auf die Anlieger übertragen. Viele denken dabei nur an Schnee. Die Stadt nennt deutlich mehr.</p>
+      <div class="rollen"><table class="tafel">
+        <thead><tr><th>Aufgabe</th><th>Was die Stadt erwartet</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Kehren</th><td>Gehwege, Radwege, Grünstreifen und abgetrennte Parkstreifen nach Bedarf. Fehlt ein Gehweg, die Straße bis zur Mitte.</td></tr>
+          <tr><th scope="row">Unkraut</th><td>Gras und Moos aus Ritzen am Fahrbahnrand und entlang der Wege entfernen.</td></tr>
+          <tr><th scope="row">Laub</th><td>Zügig weg, wenn es nass und rutschig wird. Auf die Straße kehren ist nicht erlaubt.</td></tr>
+          <tr><th scope="row">Rinnen</th><td>Abflussrinnen und Einläufe frei machen, besonders nach Unwetter und bei Tauwetter.</td></tr>
+          <tr><th scope="row">Schnee</th><td>An den Gehwegrand zur Fahrbahn hin, aber nicht auf die Fahrbahn. Ohne Gehweg gilt ein Streifen von etwa 1,50 m.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+  <section class="teil dunkel">
+    <div class="wrap spalten">
+      <h2>Für Firmen in Hochbrück und am Forschungszentrum</h2>
+      <div>
+        <p>Ein Betrieb braucht selten einen eigenen Hausmeister, aber oft jemanden, der sich kümmert. Diese Aufgaben lassen sich auslagern:</p>
+        <ul class="striche">
+          <li>Glasflächen und Eingangsbereich, bevor Besuch kommt</li>
+          <li>Grundreinigung nach Umbau, Umzug oder Mieterwechsel</li>
+          <li>Räumung alter Möbel aus Lager und Büro</li>
+          <li>Türen, Griffe und Regale, die im Alltag nachgeben</li>
+          <li>Parkplatz und Laufwege im <a href={link('leistungen/winterdienst/')}>Winter</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Privat in Garching</h2>
+      <p>Für Wohnungen und Häuser gilt dieselbe Nummer. Häufig beginnt es mit einem <a href={link('leistungen/entruempelung-transport/')}>Transport</a> vom Möbelhaus und endet mit der Liste an Kleinigkeiten, die seit dem Einzug warten.</p>
+    </div>
+  </section>
+</Unterseite>

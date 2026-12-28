@@ -1,0 +1,54 @@
+---
+import Unterseite from '../layouts/Unterseite.astro'
+import type { Frage } from '../lib/inhalte'
+import { quelle } from '../lib/regeln'
+import { link } from '../lib/site'
+const fragen: Frage[] = [
+  ['Wie lange dauert eine Fällgenehmigung in Oberschleißheim?', 'Eine feste Frist nennt die Gemeinde nicht. Weil der Bau- und Werkausschuss entscheidet, hängt es auch vom nächsten Sitzungstermin ab. Wer im Winter fällen will, stellt den Antrag am besten schon im Spätsommer.'],
+  ['Was tun, wenn ein Baum nach dem Sturm umzustürzen droht?', 'Halten Sie Abstand und sperren Sie den Bereich ab. Bei akuter Gefahr für Menschen rufen Sie die 112. Machen Sie Fotos und informieren Sie die Gemeinde, denn bei Gefahr im Verzug kann sofortiges Handeln nötig sein.'],
+  ['Kostet der Bescheid der Gemeinde etwas?', 'Ja, die Gemeinde weist darauf hin, dass er kostenpflichtig ist, auch wenn der Antrag abgelehnt wird. Die Höhe erfahren Sie im Rathaus.'],
+]
+---
+<Unterseite
+  titel="Handwerker Oberschleißheim | Dari Handwerker"
+  beschreibung="Handwerker in Oberschleißheim (85764), Lustheim, Badersfeld und Mittenheim: Laub, Dachrinne, Hof und Baum. So läuft der Antrag auf Baumfällung ab."
+  oben={['Einsatzgebiet', 'einsatzgebiet/']} name="Oberschleißheim" bild="sichtschutz" alt="Sichtschutz aus Holzlatten mit Gartendusche, Kies und Grünpflanzen"
+  nachricht="Hallo Dari Handwerker, ich habe eine Frage zu meinem Grundstück in Oberschleißheim:"
+  dienst={{ name: 'Handwerkerservice in Oberschleißheim', ort: 'Oberschleißheim' }} {fragen} fragenTitel="Rund um Baum und Bescheid"
+  quellen={[quelle.oshBaum]}
+  h1="Handwerker in Oberschleißheim, wo große Bäume stehen"
+  kurz="Alte Bäume machen Grundstücke schön und Arbeit. Dari Handwerker kümmert sich in 85764 Oberschleißheim um Laub, Dachrinnen, Pflaster und Pflegeschnitte und hilft auch im Haus bei Reparaturen und Entrümpelung."
+>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Baum fällen: So entscheidet die Gemeinde</h2>
+      <div>
+        <p>Seit Oktober 2021 hat Oberschleißheim nach eigener Angabe eine Baumschutzverordnung. Der Weg zur Erlaubnis hat vier Stationen:</p>
+        <ol class="folge">
+          <li><h3>Nachfragen</h3><p>Steht der Baum in einem Bebauungsplan als „zu erhalten“, oder schützt ihn die Verordnung? Die Gemeinde empfiehlt dafür meist einen Termin vor Ort.</p></li>
+          <li><h3>Den richtigen Antrag stellen</h3><p>Beim Bebauungsplan ist es eine „isolierte Befreiung“, sonst ein Antrag auf Baumfällung.</p></li>
+          <li><h3>Prüfung abwarten</h3><p>Die Verwaltung schaut, ob es einen anerkannten Grund für die Fällung gibt.</p></li>
+          <li><h3>Beschluss im Ausschuss</h3><p>Der Bau- und Werkausschuss entscheidet und legt mögliche Auflagen fest.</p></li>
+        </ol>
+        <p>Erst mit dem Bescheid in der Hand vereinbaren wir den Termin. Ein Pflegeschnitt ist oft die schnellere Lösung, wenn nur Äste stören.</p>
+      </div>
+    </div>
+  </section>
+  <section class="teil nebel">
+    <div class="wrap">
+      <h2>Vier Stellen, an denen Laub Schaden macht</h2>
+      <div class="jahr">
+        <div><h3>In der Rinne</h3><p>Nasses Laub staut Wasser, das dann über die Fassade läuft. Dunkle Streifen am Putz sind ein typisches Zeichen.</p></div>
+        <div><h3>Auf dem Dach</h3><p>In Kehlen und hinter dem Kamin bleibt es liegen und hält die Ziegel feucht. Dort setzt sich Moos fest.</p></div>
+        <div><h3>Auf dem Pflaster</h3><p>Es wird rutschig und hinterlässt Flecken. Früh kehren erspart die spätere <a href={link('leistungen/reinigung/')}>Pflasterreinigung</a>.</p></div>
+        <div><h3>Im Lichtschacht</h3><p>Verstopft der Ablauf, drückt der nächste Starkregen ins Kellerfenster.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Zwischen Schlossanlage und Moos</h2>
+      <p>Wir kommen in den Ort selbst sowie nach Lustheim, Badersfeld und Mittenheim. Bei schmalen Zufahrten reicht ein Foto von der Straße aus, damit das passende Fahrzeug mitkommt.</p>
+    </div>
+  </section>
+</Unterseite>

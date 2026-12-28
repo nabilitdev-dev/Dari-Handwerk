@@ -1,0 +1,96 @@
+---
+import '../styles/global.css'
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url'
+import Menu from '@lucide/astro/icons/menu'
+import Phone from '@lucide/astro/icons/phone'
+import Logo from '../components/Logo.astro'
+import WhatsAppIcon from '../components/WhatsAppIcon.astro'
+import { dienste, orte } from '../lib/inhalte'
+import { firma, link, live, whatsapp } from '../lib/site'
+interface Props { titel: string; beschreibung: string; schema?: object; noindex?: boolean }
+const { titel, beschreibung, schema, noindex = false } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const og = new URL(link('og.jpg'), Astro.site)
+const start = link()
+const menue = [['Leistungen', 'leistungen/'], ['Schlüsseldienst 24h', 'leistungen/schluesseldienst/'], ['Eching', 'hausmeisterservice-eching/'], ['Einsatzgebiet', 'einsatzgebiet/'], ['Referenzen', '#referenzen']]
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel}</title>
+    <meta name="description" content={beschreibung} />
+    <meta name="robots" content={live && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={link('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={link('apple-touch-icon.png')} />
+    <link rel="sitemap" href={link('sitemap-index.xml')} />
+    <meta name="theme-color" content="#040d12" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={firma.name} />
+    <meta property="og:title" content={titel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <header class="kopf">
+      <div class="wrap">
+        <a href={start} class="kopf-logo" aria-label="Dari Handwerker, Startseite"><Logo id="lg-kopf" /></a>
+        <nav aria-label="Hauptnavigation">
+          {menue.map(([name, pfad]) => <a href={link(pfad)} aria-current={Astro.url.pathname === link(pfad) ? 'page' : undefined}>{name}</a>)}
+        </nav>
+        <a class="kopf-tel" href={`tel:${firma.tel}`} aria-label={`Anrufen: ${firma.telefon}`}><Phone class="icon" aria-hidden="true" /><span>{firma.telefon}</span></a>
+        <details class="menue" data-menue>
+          <summary aria-label="Menü"><Menu class="icon" aria-hidden="true" /></summary>
+          <nav aria-label="Menü">{menue.map(([name, pfad]) => <a href={link(pfad)}>{name}</a>)}</nav>
+        </details>
+      </div>
+    </header>
+    <main id="inhalt"><slot /></main>
+    <footer class="fuss">
+      <div class="wrap">
+        <div>
+          <Logo id="lg-fuss" />
+          <p class="slogan">Ihr vielseitiger Partner rund ums Haus!</p>
+        </div>
+        <address>
+          <a class="fuss-tel" href={`tel:${firma.tel}`}>{firma.telefon}</a>
+          <a href={whatsapp()} rel="noopener">WhatsApp schreiben</a>
+          <a href={`mailto:${firma.email}`}>{firma.email}</a>
+        </address>
+        <nav aria-label="Leistungen"><h2>Leistungen</h2>{dienste.map((d) => <a href={link(d.pfad)}>{d.name}</a>)}</nav>
+        <nav aria-label="Orte"><h2>Orte</h2><a href={start}>Handwerker Eching</a>{orte.map((o) => <a href={link(o.pfad)}>{o.name === 'Eching' ? 'Hausmeisterservice Eching' : o.name}</a>)}</nav>
+        <nav aria-label="Rechtliches" class="recht">
+          <a href={link('impressum/')}>Impressum</a>
+          <a href={link('datenschutz/')}>Datenschutz</a>
+        </nav>
+      </div>
+    </footer>
+    <div class="leiste" data-leiste>
+      <a class="btn hell" href={`tel:${firma.tel}`}><Phone class="icon" aria-hidden="true" />Anrufen</a>
+      <a class="btn" href={whatsapp()} rel="noopener"><WhatsAppIcon />WhatsApp</a>
+    </div>
+    <script>
+      // Die mobile Leiste pausiert, solange gleichwertige Knöpfe im Bild sind.
+      const leiste = document.querySelector('[data-leiste]')!
+      const sichtbar = new Set<Element>()
+      const beobachter = new IntersectionObserver((eintraege) => {
+        for (const e of eintraege) e.isIntersecting ? sichtbar.add(e.target) : sichtbar.delete(e.target)
+        leiste.toggleAttribute('data-pause', sichtbar.size > 0)
+      })
+      const menue = document.querySelector<HTMLDetailsElement>('[data-menue]')!
+      menue.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menue.open = false })
+      document.querySelectorAll('[data-cta]').forEach((el) => beobachter.observe(el))
+    </script>
+  </body>
+</html>

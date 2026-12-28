@@ -1,0 +1,52 @@
+---
+import Unterseite from '../../layouts/Unterseite.astro'
+import type { Frage } from '../../lib/inhalte'
+import { quelle } from '../../lib/regeln'
+import { link } from '../../lib/site'
+const baeume = [
+  ['Eching', 'hausmeisterservice-eching/', '70 cm', 'Nadelbäume außer Kiefer und die meisten Obstgehölze sind ausgenommen.'],
+  ['Neufahrn', 'handwerker-neufahrn/', '60 cm', 'Alle Bäume im geschützten Gebiet.'],
+  ['Freising', 'handwerker-freising/', '80 cm', 'Laub-, Nadel- und Obstbäume.'],
+  ['Unterschleißheim', 'handwerker-unterschleissheim/', '50 cm', 'Nur elf genannte Baumarten.'],
+  ['Dachau', 'handwerker-dachau/', '100 cm', 'Fichte, Tanne, Thuja und einige andere sind ausgenommen.'],
+  ['München', 'handwerker-muenchen/', '60 cm', 'Neue Verordnung seit 2026.'],
+]
+const fragen: Frage[] = [
+  ['Darf man im Sommer die Hecke schneiden?', 'Ja, aber nur schonend. Von 1. März bis 30. September verbietet § 39 Bundesnaturschutzgesetz, Hecken abzuschneiden, auf den Stock zu setzen oder zu beseitigen. Form- und Pflegeschnitte, die nur den Zuwachs entfernen, bleiben erlaubt. Starke Rückschnitte gehören in die Zeit von Oktober bis Februar.'],
+  ['Was kostet Heckenschneiden in Eching?', 'Entscheidend sind Länge, Höhe, Breite und ob das Schnittgut mitgenommen werden soll. Schicken Sie diese vier Angaben mit einem Foto, dann bekommen Sie ein kostenloses Angebot.'],
+  ['Wer beantragt die Genehmigung für eine Baumfällung?', 'Den Antrag stellt normalerweise der Eigentümer bei der Gemeinde oder Stadt. Messen Sie den Stammumfang in einem Meter Höhe und notieren Sie die Baumart. Mit diesen Angaben lässt sich klären, ob überhaupt eine Genehmigung nötig ist.'],
+]
+---
+<Unterseite
+  titel="Gartenpflege Eching: Rasen, Hecke, Baum | Dari Handwerker"
+  beschreibung="Gartenpflege in Eching: Rasen mähen, Hecken schneiden, Bäume pflegen oder entfernen. Mit Übersicht, ab wann ein Baum in Ihrem Ort geschützt ist."
+  oben={['Leistungen', 'leistungen/']} name="Gartenpflege" bild="garten" alt="Beet mit weißen Hortensien und hohen Gräsern neben einem Gartenweg"
+  nachricht="Hallo Dari Handwerker, es geht um meinen Garten. Fotos folgen gleich."
+  dienst={{ name: 'Gartenpflege, Heckenschnitt und Baumpflege' }} {fragen} fragenTitel="Fragen zur Gartenpflege"
+  quellen={[quelle.echingBaum, quelle.neufahrnBaum, quelle.freisingBaum, quelle.ushBaum, quelle.dachauBaum, quelle.muenchenBaum, quelle.oshBaum, quelle.naturschutz]}
+  h1="Gartenpflege in Eching: Rasen, Hecken und Bäume"
+  kurz="Dari Handwerker mäht Rasen, pflegt Beete, schneidet Hecken und entfernt Bäume in Eching und Umgebung. Sie können einen einzelnen Termin buchen oder den Garten das ganze Jahr abgeben."
+>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Das nehmen wir Ihnen im Garten ab</h2>
+      <dl class="punkte">
+        <div><dt>Rasen und Beete</dt><dd>Mähen, Kanten sauber halten, Unkraut entfernen, Laub zusammennehmen. Für regelmäßige Pflege nennen Sie Fläche und Rhythmus.</dd></div>
+        <div><dt>Hecken schneiden</dt><dd>Formschnitt für eine gerade Kante oder deutlich kürzen. Länge und Höhe genügen für die Anfrage.</dd></div>
+        <div><dt>Bäume pflegen</dt><dd>Totholz und störende Äste herausnehmen, damit Dach, Weg und Nachbargrundstück frei bleiben.</dd></div>
+        <div><dt>Bäume entfernen</dt><dd>Erst die Regeln am Ort prüfen, dann den Zugang, dann fällen. Die Tabelle unten zeigt, worauf es ankommt.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="teil nebel" id="baumschutz">
+    <div class="wrap">
+      <h2>Ab welchem Stammumfang ist ein Baum geschützt?</h2>
+      <p class="vorspann">Rund um Eching gilt in fast jedem Ort eine andere Grenze. Gemessen wird der Umfang des Stamms in einem Meter Höhe. Ab diesem Maß brauchen Sie vor dem Fällen eine Genehmigung.</p>
+      <div class="rollen"><table class="tafel">
+        <thead><tr><th>Ort</th><th>Geschützt ab</th><th>Besonderheit</th></tr></thead>
+        <tbody>{baeume.map(([o, p, cm, text]) => <tr><th scope="row"><a href={link(p)}>{o}</a></th><td class="gross" data-kopf="Ab">{cm}</td><td data-kopf="Besonderheit">{text}</td></tr>)}</tbody>
+      </table></div>
+      <p>Auch <a href={link('handwerker-oberschleissheim/')}>Oberschleißheim</a> hat eine Baumschutzverordnung, dort klärt die Gemeinde den Einzelfall. In Garching sollten Sie vor dem Fällen bei der Stadt nachfragen. Bebauungspläne können überall strengere Vorgaben machen.</p>
+    </div>
+  </section>
+</Unterseite>

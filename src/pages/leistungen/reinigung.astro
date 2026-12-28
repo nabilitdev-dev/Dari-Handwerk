@@ -1,0 +1,50 @@
+---
+import Unterseite from '../../layouts/Unterseite.astro'
+import type { Frage } from '../../lib/inhalte'
+import { link } from '../../lib/site'
+const arbeiten = [
+  ['Pflastersteinreinigung', 'Einfahrt, Terrasse und Gehwege von Schmutz, Moos und Belag befreien.', 'Fläche in m², Steinart, Wasseranschluss'],
+  ['Fassadenreinigung', 'Verschmutzte Außenwände säubern, abgestimmt auf Putz und Material.', 'Höhe, Putzart, Foto der Verfärbung'],
+  ['Dachreinigung', 'Ablagerungen vom Dach entfernen, nachdem der Zugang geprüft ist.', 'Dachform, Ziegelart, Stockwerke'],
+  ['Dachrinnenreinigung', 'Laub und Schlamm aus der Rinne holen, damit Regen wieder abläuft.', 'Laufmeter, Höhe, Bäume am Haus'],
+  ['Fensterreinigung', 'Glas und Rahmen in Wohnung, Haus oder Büro.', 'Anzahl, Stockwerk, Sprossen ja oder nein'],
+  ['Grundreinigung', 'Gründlich sauber vor dem Einzug, nach dem Auszug oder nach Arbeiten im Haus.', 'Wohnfläche, Zustand, Termin'],
+  ['Mülltonnenreinigung', 'Tonnen auswaschen, einzeln oder für die ganze Wohnanlage.', 'Anzahl und Größe, Leerungstag'],
+  ['Abflussrohre reinigen', 'Wenn das Wasser in Küche oder Bad nicht mehr richtig abläuft.', 'Welcher Abfluss, seit wann, ein oder mehrere'],
+]
+const fragen: Frage[] = [
+  ['Wie oft sollte man die Dachrinne reinigen lassen?', 'In der Regel genügt einmal im Jahr, am besten nach dem Laubfall. Stehen hohe Bäume direkt am Haus, ist eine zweite Reinigung im Frühjahr sinnvoll. Läuft Wasser über den Rinnenrand, sollten Sie nicht bis zum nächsten Termin warten.'],
+  ['Kann man jedes Pflaster mit Hochdruck reinigen?', 'Nein. Weicher Naturstein und beschichtete Platten können aufrauen, und der Strahl spült Sand aus den Fugen. Deshalb fragen wir vorab nach der Steinart und einem Foto. Danach entscheidet sich, welches Verfahren passt.'],
+  ['Reinigen Sie in Eching auch Treppenhäuser und Büros?', 'Ja, Reinigungen in Wohnanlagen und Gewerberäumen sind einmalig oder regelmäßig möglich. Nennen Sie Fläche, Anzahl der Stockwerke und die gewünschten Tage.'],
+]
+---
+<Unterseite
+  titel="Reinigung Eching: Dachrinne & Pflaster | Dari Handwerker"
+  beschreibung="Dachrinnenreinigung, Pflasterreinigung, Fassade, Fenster und Grundreinigung in Eching (85386) und Umgebung. Foto schicken, kostenloses Angebot erhalten."
+  oben={['Leistungen', 'leistungen/']} name="Reinigung" bild="reinigung" alt="Hand im roten Handschuh reinigt ein Fenster mit einer Sprühflasche"
+  nachricht="Hallo Dari Handwerker, ich brauche eine Reinigung. Fotos folgen gleich."
+  dienst={{ name: 'Reinigung innen und außen' }} {fragen} fragenTitel="Fragen zur Reinigung"
+  h1="Reinigung in Eching, vom Fenster bis zur Dachrinne"
+  kurz="Dari Handwerker reinigt in Eching und Umgebung Pflaster, Fassaden, Dächer, Dachrinnen und Fenster. Dazu kommen Grundreinigungen, Mülltonnen und verstopfte Abflüsse. Mit einem Foto der Fläche lässt sich der Aufwand vorab einschätzen."
+>
+  <section class="teil">
+    <div class="wrap">
+      <h2>Was wir reinigen und was wir dafür wissen müssen</h2>
+      <div class="rollen"><table class="tafel">
+        <thead><tr><th>Arbeit</th><th>Was gemacht wird</th><th>Hilfreich in der Anfrage</th></tr></thead>
+        <tbody>{arbeiten.map(([a, b, c]) => <tr><th scope="row">{a}</th><td data-kopf="Umfang">{b}</td><td data-kopf="Hilfreich">{c}</td></tr>)}</tbody>
+      </table></div>
+    </div>
+  </section>
+  <section class="teil nebel">
+    <div class="wrap spalten">
+      <h2>Wann lohnt sich welche Reinigung?</h2>
+      <dl class="punkte">
+        <div><dt>März bis Mai</dt><dd>Pflaster und Terrasse, bevor die Gartenmöbel nach draußen kommen. Fenster nach dem Blütenstaub.</dd></div>
+        <div><dt>Juni bis September</dt><dd>Mülltonnen, weil Wärme den Geruch verstärkt. Fassaden, weil sie nach der Wäsche gut trocknen.</dd></div>
+        <div><dt>Oktober bis November</dt><dd>Dachrinnen und Einläufe, sobald das meiste Laub unten ist.</dd></div>
+        <div><dt>Unabhängig vom Wetter</dt><dd>Grundreinigung und Abflüsse. Beides plant sich gut zusammen mit einer <a href={link('leistungen/entruempelung-transport/')}>Entrümpelung</a>.</dd></div>
+      </dl>
+    </div>
+  </section>
+</Unterseite>

@@ -1,0 +1,57 @@
+---
+import Unterseite from '../layouts/Unterseite.astro'
+import type { Frage } from '../lib/inhalte'
+import { quelle } from '../lib/regeln'
+import { link } from '../lib/site'
+const fragen: Frage[] = [
+  ['Wohin mit dem Schnee, wenn am Gehweg kein Platz ist?', 'Er muss spätestens am folgenden Tag von der öffentlichen Straße verschwinden. Die Stadt stellt dafür einen Ablageplatz bereit und weist ortsüblich darauf hin.'],
+  ['Kann die Eigentümergemeinschaft einen Teil der Aufgaben selbst behalten?', 'Ja. Viele Anlagen geben nur Winterdienst und Heckenschnitt ab und regeln den Rest im Haus. Wir bieten genau die Zeilen aus dem Plan an, die Sie ankreuzen.'],
+  ['Fallen Birke, Fichte und Thuja unter den Schutz der Stadt?', 'Sie stehen nicht auf der Artenliste der Verordnung von 2020. Ein Bebauungsplan kann einzelne Bäume trotzdem schützen, ein kurzer Anruf im Rathaus bringt Klarheit.'],
+]
+---
+<Unterseite
+  titel="Handwerker Unterschleißheim & Lohhof | Dari Handwerker"
+  beschreibung="Handwerker und Hausmeister in Unterschleißheim (85716), Lohhof und Riedmoos: Pflegeplan für Wohnanlagen, Winterdienst ab 6.30 Uhr, Baumregeln erklärt."
+  oben={['Einsatzgebiet', 'einsatzgebiet/']} name="Unterschleißheim" bild="beet" alt="Kleines Beet mit Natursteinen eingefasst neben einer Haustreppe"
+  nachricht="Hallo Dari Handwerker, es geht um ein Objekt in Unterschleißheim:"
+  dienst={{ name: 'Handwerker- und Hausmeisterservice in Unterschleißheim', ort: 'Unterschleißheim' }} {fragen} fragenTitel="Von Verwaltungen und Bewohnern gefragt"
+  quellen={[quelle.ushWinter, quelle.ushBaum]}
+  h1="Handwerker in Unterschleißheim für Wohnanlagen und Häuser"
+  kurz="Dari Handwerker arbeitet in 85716 Unterschleißheim für Hausverwaltungen, Eigentümergemeinschaften und Familien. Treppenaufgang, Grünfläche, Tonnenplatz und Gehweg lassen sich in einem gemeinsamen Pflegeplan bündeln."
+>
+  <section class="teil dunkel">
+    <div class="wrap uhr">
+      <p class="riesig">6.30 Uhr</p>
+      <div>
+        <h2>Eine halbe Stunde früher als nebenan</h2>
+        <p>Von Montag bis Samstag muss der Gehweg in Unterschleißheim schon um diese Zeit sicher sein. In Eching und Garching beginnt die Pflicht erst um 7 Uhr. Sonntags und an Feiertagen gilt 7.30 Uhr. Dafür endet die Pflicht an diesen Tagen um 18 statt um 20 Uhr.</p>
+        <p>Splitt und Sand sind erlaubt. Tausalz bleibt gefährlichen Stellen wie Treppen und starken Steigungen vorbehalten. <a href={link('leistungen/winterdienst/')}>Winterdienst anfragen</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="teil">
+    <div class="wrap">
+      <h2>Vorschlag für den Pflegeplan einer Wohnanlage</h2>
+      <div class="rollen"><table class="tafel">
+        <thead><tr><th>Aufgabe</th><th>Üblicher Rhythmus</th><th>Festlegen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Rasen und Grünflächen</th><td data-kopf="Rhythmus">April bis Oktober, alle zwei bis drei Wochen</td><td data-kopf="Festlegen">Schnittgut mitnehmen oder liegen lassen</td></tr>
+          <tr><th scope="row">Hecken</th><td data-kopf="Rhythmus">ein bis zwei Formschnitte im Jahr</td><td data-kopf="Festlegen">Höhe an Einfahrten und Wegen</td></tr>
+          <tr><th scope="row">Mülltonnen</th><td data-kopf="Rhythmus">im Sommer monatlich, sonst nach Bedarf</td><td data-kopf="Festlegen">Tag nach der Leerung</td></tr>
+          <tr><th scope="row">Dachrinnen und Einläufe</th><td data-kopf="Rhythmus">einmal nach dem Laubfall</td><td data-kopf="Festlegen">Zugang zu Dach und Hof</td></tr>
+          <tr><th scope="row">Kleine Reparaturen</th><td data-kopf="Rhythmus">Sammeltermin nach Liste</td><td data-kopf="Festlegen">Wer Aufträge freigeben darf</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+  <section class="teil nebel">
+    <div class="wrap spalten">
+      <h2>Elf Baumarten, eine Grenze: 50 cm</h2>
+      <div>
+        <p>Unterschleißheim schützt nicht jeden Baum, sondern bestimmte Arten, und das schon ab 50 cm Stammumfang:</p>
+        <p class="gross-text">Eiche, Linde, Ahorn, Esche, Ulme, Kastanie, Buche, Hainbuche, Vogelkirsche, Nussbaum und Kiefer.</p>
+        <p>Bei mehreren Stämmen zählt die Summe ab 80 cm, wenn einer davon mindestens 40 cm misst. Schicken Sie uns ein Bild von Blatt und Stamm, falls Sie die Art nicht kennen. Unterwegs sind wir auch in Lohhof, Riedmoos und Hollern.</p>
+      </div>
+    </div>
+  </section>
+</Unterseite>

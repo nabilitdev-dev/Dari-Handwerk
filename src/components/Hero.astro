@@ -1,19 +1,22 @@
 ---
-import Actions from './Actions.astro'
+import { Image } from 'astro:assets'
+import Phone from '@lucide/astro/icons/phone'
+import WhatsAppIcon from './WhatsAppIcon.astro'
+import { bild } from '../lib/inhalte'
+import { firma, whatsapp } from '../lib/site'
 ---
-<section class="hero" aria-labelledby="headline">
- <picture class="panorama" aria-hidden="true">
-  <source media="(max-width:760px)" srcset="/alpenblick-klein.webp"/>
-  <img src="/alpenblick.webp" width="1774" height="887" fetchpriority="high" alt=""/>
- </picture>
- <div class="hero-copy">
-  <h1 id="headline">Renovierung &amp; Gartenbau in Eching und Umgebung</h1>
-  <p>Wir verlegen Böden, bauen Zäune und pflegen Gärten. Auch für Reinigung, Reparaturen und Umzüge sind wir da.</p>
-  <Actions/>
- </div>
- <svg class="route" viewBox="0 0 1774 887" preserveAspectRatio="none" fill="none" aria-hidden="true">
-  <path class="wide-trail" fill="#dbf400" d="M498 674 C574 651 549 691 645 695 C810 701 866 718 789 736 C688 760 806 771 923 748 C1142 705 1161 830 1359 775 C1491 738 1444 680 1594 657 C1751 633 1682 577 1830 570 L1830 589 C1694 595 1764 644 1597 672 C1450 696 1508 746 1362 785 C1160 840 1141 711 924 753 C803 777 678 758 788 734 C864 717 802 702 645 697 C549 693 574 652 498 675Z"/>
-  <path class="narrow-trail" fill="#dbf400" d="M-20 766 C228 719 229 865 550 828 C818 797 884 734 1118 777 C1446 837 1416 659 1572 626 C1730 591 1687 575 1820 551 L1820 576 C1690 597 1737 609 1575 644 C1429 674 1446 845 1118 786 C884 742 818 804 550 833 C229 868 228 721 -20 770Z"/>
- </svg>
- <a href="#projekte" class="hero-more">Unsere Projekte ansehen</a>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1><span class="reiter">Ihr Handwerker in Eching</span> Alles rund ums Haus</h1>
+      <p>Reparaturen, Reinigung, Garten, Winterdienst und Entrümpelung in Eching und Umgebung. Für Privatkunden, Firmen und Hausverwaltungen. Ihr Angebot ist kostenlos.</p>
+      <div class="knoepfe" data-cta>
+        <a class="btn" href={whatsapp()} rel="noopener"><WhatsAppIcon />Angebot per WhatsApp</a>
+        <a class="btn rand" href={`tel:${firma.tel}`}><Phone class="icon" aria-hidden="true" />{firma.telefon}</a>
+      </div>
+    </div>
+  </div>
+  <div class="szene">
+    <Image src={bild('handwerker')} alt="Handwerker in grüner Dari-Arbeitskleidung zeigt im Regen den Daumen hoch, dahinter Haus und Garten" widths={[480, 760, 1040, 1501]} sizes="(max-width: 960px) 112vw, max(58vw, 917px)" quality={78} loading="eager" fetchpriority="high" class="mann" />
+  </div>
 </section>

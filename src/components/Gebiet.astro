@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets'
+import MapPin from '@lucide/astro/icons/map-pin'
+import { bild, orte } from '../lib/inhalte'
+import { link } from '../lib/site'
+---
+<section class="gebiet" id="einsatzgebiet">
+  <div class="wrap">
+    <div>
+      <p class="reiter">Wir sind für Sie da</p>
+      <h2>Handwerker für Eching und Umgebung</h2>
+      <ul>{orte.map((o) => <li><MapPin aria-hidden="true" /><a href={link(o.pfad)}>{o.plz && <small>{o.plz}</small>} {o.name}</a></li>)}</ul>
+      <p>Auf den Ortsseiten finden Sie wichtige Regeln zu Winterdienst oder Bäumen, mit Quelle. Ihr Ort fehlt? Schicken Sie uns die Postleitzahl.</p>
+    </div>
+    <Image src={bild('transporter')} alt="Schwarzer Transporter mit grüner Beschriftung von Dari Handwerker" widths={[480, 800, 1200, 1597]} sizes="(max-width: 960px) 110vw, 760px" quality={78} class="wagen" />
+  </div>
+</section>

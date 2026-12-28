@@ -1,0 +1,25 @@
+---
+import Unterseite from '../../layouts/Unterseite.astro'
+import { dienste } from '../../lib/inhalte'
+import { link } from '../../lib/site'
+---
+<Unterseite
+  titel="Leistungen in Eching und Umgebung | Dari Handwerker"
+  beschreibung="Alle Leistungen von Dari Handwerker in Eching: Reinigung, Gartenpflege, Winterdienst, Reparaturen, Böden, Entrümpelung, Transport und Schlüsseldienst."
+  oben={['Startseite', '']} name="Leistungen" bild="dachgeschoss" alt="Dachgeschoss mit neu verlegtem Boden in Holzoptik und sichtbaren Balken"
+  nachricht="Hallo Dari Handwerker, ich möchte ein kostenloses Angebot anfragen."
+  h1="Alle Leistungen für Haus, Grundstück und Garten"
+  kurz="Sechs Bereiche, ein Ansprechpartner. Dari Handwerker arbeitet in Eching und Umgebung für Privatkunden, Firmen und Hausverwaltungen, einmalig oder regelmäßig."
+>
+  <section class="teil">
+    <div class="wrap verzeichnis">
+      {dienste.map((d) => (
+        <article>
+          <h2><a href={link(d.pfad)}>{d.titel}</a></h2>
+          <p>{d.kurz}</p>
+          <ul>{d.leistungen.map((l) => <li>{l}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+</Unterseite>

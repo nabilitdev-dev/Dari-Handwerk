@@ -1,0 +1,13 @@
+---
+import Kacheln from './Kacheln.astro'
+import { link } from '../lib/site'
+---
+<section class="leistungen" id="leistungen">
+  <div class="wrap">
+    <header class="titel">
+      <h2>Alles rund um Haus, Grundstück und Garten</h2>
+      <p>Ein Ansprechpartner statt vier Firmen. <a class="textlink" href={link('leistungen/')}>Alle Leistungen ansehen</a></p>
+    </header>
+    <Kacheln />
+  </div>
+</section>

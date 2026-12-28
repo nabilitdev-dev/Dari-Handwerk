@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets'
+import Phone from '@lucide/astro/icons/phone'
+import Layout from './Layout.astro'
+import WhatsAppIcon from '../components/WhatsAppIcon.astro'
+import Fragen from '../components/Fragen.astro'
+import Abschluss from '../components/Abschluss.astro'
+import { bild as holen, stand, type Frage } from '../lib/inhalte'
+import { firma, link, whatsapp } from '../lib/site'
+import { absolut, betrieb, betriebId, faq, gebiet, rundUmDieUhr, stadt, website } from '../lib/schema'
+
+interface Props {
+  titel: string; beschreibung: string; h1: string; kurz: string
+  oben: [string, string] // übergeordnete Seite: Name, Pfad
+  name: string // Name dieser Seite im Brotkrumenpfad
+  bild: string; alt: string
+  nachricht: string // vorbereiteter WhatsApp-Text
+  dienst?: { name: string; ort?: string; tagUndNacht?: boolean }
+  fragen?: Frage[]; fragenTitel?: string
+  quellen?: [string, string][]
+  anrufZuerst?: boolean
+}
+const { titel, beschreibung, h1, kurz, oben, name, bild, alt, nachricht, dienst, fragen, fragenTitel, quellen, anrufZuerst } = Astro.props
+const url = new URL(Astro.url.pathname, Astro.site).href
+const pfad: [string, string][] = [['Startseite', ''], ...(oben[1] ? [oben] : [])]
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    betrieb,
+    website,
+    { '@type': 'WebPage', '@id': url, url, name: titel, description: beschreibung, inLanguage: 'de-DE', dateModified: stand.iso, isPartOf: { '@id': `${absolut()}#website` }, about: { '@id': dienst ? `${url}#leistung` : betriebId } },
+    ...(dienst ? [{ '@type': 'Service', '@id': `${url}#leistung`, name: dienst.name, serviceType: dienst.name, description: kurz, url, provider: { '@id': betriebId }, areaServed: dienst.ort ? stadt(dienst.ort) : gebiet, ...(dienst.tagUndNacht && { hoursAvailable: rundUmDieUhr }) }] : []),
+    { '@type': 'BreadcrumbList', itemListElement: [...pfad.map(([n, p]) => [n, absolut(p)]), [name, url]].map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })) },
+    ...(fragen ? [faq(fragen, url)] : []),
+  ],
+}
+---
+<Layout {titel} {beschreibung} {schema}>
+  <section class="seitenkopf">
+    <div class="wrap">
+      <div>
+        <nav class="pfad" aria-label="Brotkrumen"><ol>{pfad.map(([n, p]) => <li><a href={link(p)}>{n}</a></li>)}<li aria-current="page">{name}</li></ol></nav>
+        <h1>{h1}</h1>
+        <p>{kurz}</p>
+        <div class="knoepfe" data-cta>
+          {anrufZuerst
+            ? <a class="btn" href={`tel:${firma.tel}`}><Phone class="icon" aria-hidden="true" />{firma.telefon} anrufen</a>
+            : <Fragment><a class="btn" href={whatsapp(nachricht)} rel="noopener"><WhatsAppIcon />Angebot per WhatsApp</a><a class="btn rand" href={`tel:${firma.tel}`}><Phone class="icon" aria-hidden="true" />{firma.telefon}</a></Fragment>}
+        </div>
+      </div>
+      <Image src={holen(bild)} {alt} widths={[420, 640, 828]} sizes="(max-width: 960px) 100vw, 520px" quality={78} loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+  <slot />
+  {fragen && <Fragen {fragen} titel={fragenTitel} />}
+  {quellen && (
+    <section class="quellen"><div class="wrap">
+      <h2>Quellen</h2>
+      <ul>{quellen.map(([text, href]) => <li><a {href} rel="noopener">{text}</a></li>)}</ul>
+      <p>Stand: {stand.text}. Maßgeblich ist der aktuelle Wortlaut bei der jeweiligen Behörde.</p>
+    </div></section>
+  )}
+  <Abschluss {nachricht} />
+</Layout>

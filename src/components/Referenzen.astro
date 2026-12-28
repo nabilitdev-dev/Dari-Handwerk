@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets'
+import { bild, referenzen, vergleich } from '../lib/inhalte'
+---
+<section class="referenzen" id="referenzen">
+  <div class="wrap">
+    <h2>Arbeiten, die man sehen kann</h2>
+    <div class="galerie">
+      <article class="vergleich">
+        <div>
+          <figure><Image src={bild(vergleich.vorher.bild)} alt={vergleich.vorher.alt} widths={[360, 620, 828]} sizes="(max-width: 960px) 50vw, 380px" quality={78} /><figcaption>Vorher</figcaption></figure>
+          <figure><Image src={bild(vergleich.nachher.bild)} alt={vergleich.nachher.alt} widths={[360, 620, 785]} sizes="(max-width: 960px) 50vw, 380px" quality={78} /><figcaption>Nachher</figcaption></figure>
+        </div>
+        <h3>{vergleich.titel}</h3>
+        <p>{vergleich.text}</p>
+      </article>
+      {referenzen.map((r) => (
+        <article>
+          <Image src={bild(r.bild)} alt={r.alt} widths={[300, 480, 700]} sizes="(max-width: 960px) 46vw, 220px" quality={76} />
+          <h3>{r.titel}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

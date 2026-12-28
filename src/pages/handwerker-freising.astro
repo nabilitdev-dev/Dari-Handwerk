@@ -1,0 +1,54 @@
+---
+import Unterseite from '../layouts/Unterseite.astro'
+import type { Frage } from '../lib/inhalte'
+import { quelle } from '../lib/regeln'
+import { link } from '../lib/site'
+const fragen: Frage[] = [
+  ['Können Sie Räumung, Reparatur und Endreinigung in einer Woche erledigen?', 'Das hängt von Wohnungsgröße und Termin ab. Nennen Sie uns das Datum der Übergabe zuerst, dann planen wir rückwärts. Je früher Sie sich melden, desto mehr Spielraum bleibt.'],
+  ['Schützt Freising auch Obstbäume?', 'Ja. Anders als in vielen Nachbarorten gilt der Schutz für Laub-, Nadel- und Obstbäume, sobald der Stamm in einem Meter Höhe 80 cm Umfang erreicht. Das entspricht etwa 25 cm Durchmesser.'],
+  ['Arbeiten Sie auch im vierten Stock ohne Aufzug?', 'Ja, sagen Sie es nur vorher. Stockwerk, Breite des Treppenhauses und sperrige Möbel entscheiden darüber, wie viele Leute zum Tragen kommen.'],
+]
+---
+<Unterseite
+  titel="Handwerker Freising: Auszug & Garten | Dari Handwerker"
+  beschreibung="Handwerker in Freising (85354) für Wohnungsübergabe, Böden, Reparaturen und Baumpflege. Mit Checkliste für den Auszug und Hinweis auf den Baumzuschuss."
+  oben={['Einsatzgebiet', 'einsatzgebiet/']} name="Freising" bild="treppe" alt="Weißes Treppenhaus mit grauem Geländer und Holzstufen unter dem Dach"
+  nachricht="Hallo Dari Handwerker, es geht um eine Wohnung oder ein Haus in Freising:"
+  dienst={{ name: 'Handwerkerservice in Freising', ort: 'Freising' }} {fragen} fragenTitel="Drei Fragen aus Freising"
+  quellen={[quelle.freisingBaum]}
+  h1="Handwerker in Freising, vom Auszug bis zum alten Baum"
+  kurz="Dari Handwerker macht in Freising Wohnungen übergabefertig, verlegt Laminat und kümmert sich um Gärten mit altem Baumbestand. Der Einsatz reicht von der Altstadt über Lerchenfeld und Weihenstephan bis Pulling und Attaching."
+>
+  <section class="teil">
+    <div class="wrap">
+      <h2>Wohnungsübergabe in Freising: die Checkliste</h2>
+      <p class="vorspann">In einer Universitätsstadt wird oft umgezogen. Diese Punkte fallen beim Übergabetermin am häufigsten auf. Sie können sie einzeln oder zusammen abgeben.</p>
+      <div class="rollen"><table class="tafel">
+        <thead><tr><th>Raum</th><th>Kontrollieren</th><th>Was wir übernehmen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wohnräume</th><td data-kopf="Prüfen">Dübellöcher, Kratzer im Boden, lose Leisten</td><td data-kopf="Wir">Löcher schließen, Boden ausbessern</td></tr>
+          <tr><th scope="row">Küche</th><td data-kopf="Prüfen">Fett auf Fronten, Abfluss, Scharniere</td><td data-kopf="Wir">Grundreinigung, Abfluss, Beschläge einstellen</td></tr>
+          <tr><th scope="row">Bad</th><td data-kopf="Prüfen">Kalk, Spiegel, langsam ablaufendes Wasser</td><td data-kopf="Wir">Reinigen und Rohr freimachen</td></tr>
+          <tr><th scope="row">Keller</th><td data-kopf="Prüfen">Vergessene Regale, Farbreste, Kartons</td><td data-kopf="Wir">Ausräumen und abtransportieren</td></tr>
+        </tbody>
+      </table></div>
+      <p>Welche Schönheitsreparaturen Sie schulden, steht im Mietvertrag. Den klären Sie bitte vor dem Auftrag.</p>
+    </div>
+  </section>
+  <section class="teil dunkel">
+    <div class="wrap spalten">
+      <h2>Alter Baum? Fragen Sie nach dem Zuschuss</h2>
+      <div>
+        <p class="vorspann">Freising beteiligt sich an der Pflege geschützter Bäume: mit 50 Prozent der Kosten, höchstens 1.000 Euro pro Baum.</p>
+        <p>Voraussetzung ist, dass die Pflege deutlich mehr kostet als üblich, der Erhalt im öffentlichen Interesse liegt und im Haushalt Geld dafür da ist. Gefördert wird die Arbeit einer fachkundigen Baumpflegefirma. Fragen Sie deshalb erst bei der Stadt nach, welche Nachweise sie verlangt, und vergeben Sie danach den Auftrag.</p>
+        <p>Für das übrige Grün, also Hecke, Rasen und Beete, genügt eine Nachricht an uns. Was dazugehört, steht unter <a href={link('leistungen/gartenpflege/')}>Gartenpflege</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="teil">
+    <div class="wrap spalten">
+      <h2>Böden unter schrägen Decken</h2>
+      <p>Ausgebaute Dachgeschosse haben selten rechte Winkel. Balken, Gauben und Nischen machen das Zuschneiden zur eigentlichen Arbeit. Wie das am Ende aussieht, zeigt unser <a href={link('leistungen/reparaturen-boden/')}>Beispiel mit Vorher und Nachher</a>.</p>
+    </div>
+  </section>
+</Unterseite>
